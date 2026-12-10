@@ -1,0 +1,435 @@
+{
+  "proyecto": "cn-tfitaxis-dinihillenpizzutto",
+  "suscripcion": "taxi-muestreo",
+  "inicio_utc": "2026-12-07T22:03:44.177238+00:00",
+  "duracion_s": 600.1,
+  "mensajes_recibidos": 829223,
+  "mb_recibidos": 216.63,
+  "tasa_recepcion_msgs_s": 1381.8,
+  "por_segundo_de_publicacion": {
+    "msgs_s": {
+      "min": 16,
+      "p50": 1798,
+      "p95": 2185,
+      "p99": 2821,
+      "max": 3133,
+      "promedio": 1575.454372623574,
+      "n": 526
+    },
+    "bytes_s": {
+      "min": 4167,
+      "p50": 469871,
+      "p95": 570935,
+      "p99": 736501,
+      "max": 818352,
+      "promedio": 411572.11596958176,
+      "n": 526
+    },
+    "tamano_medio_mensaje_bytes": 261.2
+  },
+  "esquema": {
+    "campos": {
+      "ride_id": 829223,
+      "point_idx": 829223,
+      "latitude": 829223,
+      "longitude": 829223,
+      "timestamp": 829223,
+      "meter_reading": 829223,
+      "meter_increment": 829223,
+      "ride_status": 829223,
+      "passenger_count": 829223
+    },
+    "atributos": {
+      "ts": 829223
+    }
+  },
+  "distribucion_ride_status": {
+    "enroute": {
+      "mensajes": 825397,
+      "porcentaje": 99.54
+    },
+    "dropoff": {
+      "mensajes": 1951,
+      "porcentaje": 0.24
+    },
+    "pickup": {
+      "mensajes": 1875,
+      "porcentaje": 0.23
+    }
+  },
+  "retraso_publicacion_menos_evento_s": {
+    "min": 0.00142,
+    "p50": 0.00598,
+    "p95": 0.22788,
+    "p99": 0.51497,
+    "max": 26.33911,
+    "promedio": 0.05783891920508717,
+    "n": 829223
+  },
+  "eventos_con_hora_posterior_a_la_publicacion": 0,
+  "intervalo_entre_puntos_de_un_viaje_s": {
+    "min": 0.03816,
+    "p50": 3.79253,
+    "p95": 18.33334,
+    "p99": 30.91335,
+    "max": 196.13637,
+    "promedio": 5.969598839024131,
+    "n": 263847
+  },
+  "anomalias": {
+    "duplicados_ride_id_point_idx": 0,
+    "desordenados_point_idx_menor_al_ya_visto": 559957,
+    "invalidos": {},
+    "fuera_de_rango": {
+      "coordenadas_fuera_de_NY": 871
+    }
+  },
+  "viajes": {
+    "distintos": 5419,
+    "con_pickup_en_la_muestra": 1875,
+    "con_dropoff_en_la_muestra": 1951,
+    "con_pickup_y_dropoff": 240
+  },
+  "muestra_mensajes": [
+    {
+      "data": {
+        "ride_id": "dd06ef5a-6a5a-4e78-b484-76b05aebb486",
+        "point_idx": 197,
+        "latitude": 40.73828,
+        "longitude": -73.98583,
+        "timestamp": "2026-12-07T17:03:40.32372-05:00",
+        "meter_reading": 7.6910963,
+        "meter_increment": 0.0390411,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:40.32372-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:40.328000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "64273903-c256-4951-9bb6-353a3e536de8",
+        "point_idx": 189,
+        "latitude": 40.75415,
+        "longitude": -73.97068,
+        "timestamp": "2026-12-07T17:03:39.81813-05:00",
+        "meter_reading": 5.3322883,
+        "meter_increment": 0.028213166,
+        "ride_status": "enroute",
+        "passenger_count": 2
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.81813-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.824000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "ff5c8e43-b282-4014-b20d-7247c3964ac5",
+        "point_idx": 130,
+        "latitude": 40.802350000000004,
+        "longitude": -73.97025000000001,
+        "timestamp": "2026-12-07T17:03:40.32327-05:00",
+        "meter_reading": 5.6268654,
+        "meter_increment": 0.04328358,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:40.32327-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:40.328000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "62d98dba-16eb-41bd-98c2-664727d4b024",
+        "point_idx": 1336,
+        "latitude": 40.633860000000006,
+        "longitude": -73.88183000000001,
+        "timestamp": "2026-12-07T17:03:40.3243-05:00",
+        "meter_reading": 21.854177,
+        "meter_increment": 0.016357917,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:40.3243-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:40.328000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "d533dc7a-f604-430d-bc91-d73af1aef8ec",
+        "point_idx": 405,
+        "latitude": 40.757940000000005,
+        "longitude": -73.95683000000001,
+        "timestamp": "2026-12-07T17:03:40.32465-05:00",
+        "meter_reading": 9.488965,
+        "meter_increment": 0.023429543,
+        "ride_status": "enroute",
+        "passenger_count": 4
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:40.32465-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:40.328000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "5290cad0-8be4-4428-bb0e-7e48963a7ce5",
+        "point_idx": 22,
+        "latitude": 40.76106,
+        "longitude": -73.96402,
+        "timestamp": "2026-12-07T17:03:39.81896-05:00",
+        "meter_reading": 0.8349398,
+        "meter_increment": 0.03795181,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.81896-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.824000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "59447f05-ad10-4e04-a30b-e8404e992d8c",
+        "point_idx": 700,
+        "latitude": 40.744060000000005,
+        "longitude": -73.97145,
+        "timestamp": "2026-12-07T17:03:39.81893-05:00",
+        "meter_reading": 16.420256,
+        "meter_increment": 0.023457509,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.81893-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.824000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "e365f60b-6485-41fb-9152-8c008d92ebca",
+        "point_idx": 76,
+        "latitude": 40.77123,
+        "longitude": -73.87826000000001,
+        "timestamp": "2026-12-07T17:03:39.81915-05:00",
+        "meter_reading": 1.7264841,
+        "meter_increment": 0.022716895,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.81915-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.824000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "f054958d-a3df-42c7-a61d-28b462689a64",
+        "point_idx": 181,
+        "latitude": 40.756310000000006,
+        "longitude": -73.99352,
+        "timestamp": "2026-12-07T17:03:39.83843-05:00",
+        "meter_reading": 5.937945,
+        "meter_increment": 0.032806326,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.83843-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.847000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "733cdb7a-acc0-4beb-b46f-8bff04891888",
+        "point_idx": 582,
+        "latitude": 40.73044,
+        "longitude": -73.97283,
+        "timestamp": "2026-12-07T17:03:39.85106-05:00",
+        "meter_reading": 13.130242,
+        "meter_increment": 0.022560554,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.85106-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.856000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "33e99e7b-64d1-4a40-bda6-46813467c9d5",
+        "point_idx": 414,
+        "latitude": 40.717330000000004,
+        "longitude": -73.97535,
+        "timestamp": "2026-12-07T17:03:39.85206-05:00",
+        "meter_reading": 10.618002,
+        "meter_increment": 0.025647348,
+        "ride_status": "enroute",
+        "passenger_count": 5
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.85206-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.856000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "7ef4c4a3-996e-422e-861a-f4288a3dfe72",
+        "point_idx": 123,
+        "latitude": 40.771710000000006,
+        "longitude": -73.9655,
+        "timestamp": "2026-12-07T17:03:39.85229-05:00",
+        "meter_reading": 5.8626165,
+        "meter_increment": 0.04766355,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.85229-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.856000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "83d95d2c-2a52-4ebf-b59e-39b09084bf75",
+        "point_idx": 21,
+        "latitude": 40.781130000000005,
+        "longitude": -73.95540000000001,
+        "timestamp": "2026-12-07T17:03:39.85226-05:00",
+        "meter_reading": 0.77671236,
+        "meter_increment": 0.036986303,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.85226-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.856000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "442de476-9a40-4143-a411-c97868a7984d",
+        "point_idx": 705,
+        "latitude": 40.78041,
+        "longitude": -73.92709,
+        "timestamp": "2026-12-07T17:03:39.85967-05:00",
+        "meter_reading": 19.952831,
+        "meter_increment": 0.028301887,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.85967-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.867000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "0e9b32fa-5b62-449e-8ec3-e0c6319946fe",
+        "point_idx": 82,
+        "latitude": 40.746230000000004,
+        "longitude": -73.97984000000001,
+        "timestamp": "2026-12-07T17:03:39.86089-05:00",
+        "meter_reading": 3.3414998,
+        "meter_increment": 0.040749997,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.86089-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.867000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "830cd432-1b7e-46c9-ab85-8743c151ee6d",
+        "point_idx": 1120,
+        "latitude": 40.81571,
+        "longitude": -73.89481,
+        "timestamp": "2026-12-07T17:03:39.86084-05:00",
+        "meter_reading": 23.094595,
+        "meter_increment": 0.020620175,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.86084-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.867000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "1697464b-0d7b-4fb9-87b9-56ab8ae3233d",
+        "point_idx": 122,
+        "latitude": 40.754110000000004,
+        "longitude": -73.97588,
+        "timestamp": "2026-12-07T17:03:39.87636-05:00",
+        "meter_reading": 5.9273586,
+        "meter_increment": 0.04858491,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.87636-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.881000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "2ff52df1-d7ed-4027-a008-5c6d85dc0b49",
+        "point_idx": 737,
+        "latitude": 40.725640000000006,
+        "longitude": -73.97248,
+        "timestamp": "2026-12-07T17:03:39.87648-05:00",
+        "meter_reading": 19.05902,
+        "meter_increment": 0.02586027,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.87648-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.881000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "9807b28a-1195-46a5-98a8-f81c45dbeffb",
+        "point_idx": 267,
+        "latitude": 40.753420000000006,
+        "longitude": -73.96352,
+        "timestamp": "2026-12-07T17:03:39.87642-05:00",
+        "meter_reading": 8.883992,
+        "meter_increment": 0.03327338,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.87642-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.881000+00:00"
+    },
+    {
+      "data": {
+        "ride_id": "4a45630a-36fc-4f66-90fc-8ed35379d66a",
+        "point_idx": 855,
+        "latitude": 40.79417,
+        "longitude": -73.93131000000001,
+        "timestamp": "2026-12-07T17:03:39.87719-05:00",
+        "meter_reading": 22.46761,
+        "meter_increment": 0.026277905,
+        "ride_status": "enroute",
+        "passenger_count": 1
+      },
+      "attributes": {
+        "ts": "2026-12-07T17:03:39.87719-05:00"
+      },
+      "publish_time": "2026-12-07T22:03:39.881000+00:00"
+    }
+  ]
+}
