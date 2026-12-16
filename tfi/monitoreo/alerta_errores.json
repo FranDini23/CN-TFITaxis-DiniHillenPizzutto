@@ -1,0 +1,24 @@
+{
+  "displayName": "TFI - Tasa de mensajes rechazados mayor a 0,5 %",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "rechazados / leidos > 0.005",
+      "conditionPrometheusQueryLanguage": {
+        "query": "sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=~\"error_.+\"}[10m])) / sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=\"mensajes_leidos\"}[10m])) > 0.005",
+        "duration": "600s",
+        "evaluationInterval": "60s"
+      }
+    }
+  ],
+  "notificationChannels": [
+    "projects/cn-tfitaxis-dinihillenpizzutto/notificationChannels/8623024004804303030"
+  ],
+  "alertStrategy": {
+    "autoClose": "1800s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "Subio la proporcion de mensajes al dead-letter. Revisar los motivos en taxi_ops.dead_letter."
+  }
+}

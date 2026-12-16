@@ -1,0 +1,17 @@
+{
+  "displayName": "TFI - Autoescalado al maximo mas de 30 min",
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Autoescalado al maximo mas de 30 min",
+    "conditionThreshold": {
+      "filter": "resource.type = \"dataflow_job\" AND metric.type = \"dataflow.googleapis.com/job/current_num_vcpus\"",
+      "comparison": "COMPARISON_GT",
+      "thresholdValue": 4,
+      "duration": "1800s",
+      "aggregations": [{"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_MAX"}]
+    }
+  }],
+  "notificationChannels": ["projects/cn-tfitaxis-dinihillenpizzutto/notificationChannels/8623024004804303030"],
+  "alertStrategy": {"autoClose": "1800s"},
+  "documentation": {"mimeType": "text/markdown", "content": "El pipeline usa 3 workers sostenidos. Revisar si hay atraso o un cuello de botella que encarece la corrida."}
+}

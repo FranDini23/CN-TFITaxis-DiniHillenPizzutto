@@ -1,0 +1,29 @@
+{
+  "displayName": "TFI - Pipeline detenido (sin metricas 10 min)",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "system_lag ausente 10 min",
+      "conditionAbsent": {
+        "filter": "resource.type = \"dataflow_job\" AND metric.type = \"dataflow.googleapis.com/job/system_lag\"",
+        "duration": "600s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_MAX"
+          }
+        ]
+      }
+    }
+  ],
+  "notificationChannels": [
+    "projects/cn-tfitaxis-dinihillenpizzutto/notificationChannels/8623024004804303030"
+  ],
+  "alertStrategy": {
+    "autoClose": "1800s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "No hay ningun trabajo de Dataflow activo. Si no fue intencional, relanzar con tfi/despliegue/lanzar_dataflow.sh."
+  }
+}

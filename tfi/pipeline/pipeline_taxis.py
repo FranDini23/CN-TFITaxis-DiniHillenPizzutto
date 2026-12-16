@@ -6,14 +6,14 @@ Flujo (arquitectura medallion):
 
   Pub/Sub (suscripción propia)
      │  hora del evento = atributo "ts"  (marca de agua = hora real del evento)
-     ├──► BRONCE: mensaje crudo, sin tocar ─► GCS gs://BUCKET/bronce/ (archivos cada 5 min)
+     ├──► BRONCE: mensaje crudo, sin tocar ─► GCS gs://BUCKET/bronce/dt=.../hora=.../ (gzip, cada 5 min)
      ▼
   Parseo y validación ──► errores ─► BigQuery taxi_ops.dead_letter
      ▼
-  Deduplicación por (ride_id, point_idx)
+  Deduplicación: message_id en la fuente + point_idx por viaje + vista de plata
      ├──► PLATA: solo pickup y dropoff ─► BigQuery taxi_plata.eventos
      ├──► ORO P1/P2: ventanas fijas de 1 min ─► BigQuery taxi_oro.minuto
-     └──► ORO P3: ventanas de sesión por ride_id (2 min) ─► BigQuery taxi_oro.viajes
+     └──► ORO P3: ventanas de sesión por ride_id (5 min) ─► BigQuery taxi_oro.viajes
 
 Modo prueba (sin nube): --prueba ARCHIVO.json lee la muestra del muestreo
 y escribe los resultados en archivos locales en vez de GCS/BigQuery.
@@ -22,27 +22,24 @@ y escribe los resultados en archivos locales en vez de GCS/BigQuery.
 import argparse
 import json
 import logging
+import zlib
 from datetime import datetime, timezone
 
 import apache_beam as beam
-from apache_beam.coders import BooleanCoder
-from apache_beam.io import fileio
+from apache_beam.io.filesystem import CompressionTypes
+from apache_beam.io.filesystems import FileSystems
 from apache_beam.metrics import Metrics
 from apache_beam.options.pipeline_options import PipelineOptions, StandardOptions
 from apache_beam.pvalue import TaggedOutput
 from apache_beam.transforms import trigger, window
-from apache_beam.transforms.userstate import (ReadModifyWriteStateSpec, TimerSpec,
-                                              on_timer)
-from apache_beam.transforms.timeutil import TimeDomain
 from apache_beam.utils.timestamp import Duration, Timestamp
 
 # ---------------------------------------------------------------------------
 # Parámetros de negocio (justificados en el ADR-003 con los datos del muestreo)
 # ---------------------------------------------------------------------------
 VENTANA_FIJA_S = 60            # P1 y P2: "por minuto"
-INTERVALO_SESION_S = 300       # P3: hueco máximo medido = 196 s (p99 = 31 s)
+INTERVALO_SESION_S = 300       # P3: hueco máximo medido entre puntos = 196 s (p99 = 31 s)
 RETRASO_PERMITIDO_S = 120      # máximo retraso observado = 26 s
-DEDUP_RETENCION_S = 600        # cuánto tiempo recordamos un (ride_id, point_idx)
 VENTANA_BRONCE_S = 300         # un archivo de bronce cada 5 minutos
 
 # Caja que contiene a Nueva York (control de calidad)
@@ -126,66 +123,93 @@ class ParsearYValidar(beam.DoFn):
 
 
 # ---------------------------------------------------------------------------
-# 2. Deduplicación con estado (Pub/Sub entrega "al menos una vez")
+# 2. Deduplicación (sin estado propio, en tres niveles)
+#   a) Fuente: Dataflow descarta los mensajes que Pub/Sub vuelve a entregar
+#      (mismo message_id): es la garantía "exactly-once" de su lector de Pub/Sub.
+#   b) Oro P3: el acumulador de cada viaje guarda el conjunto de point_idx, así
+#      un punto repetido no se cuenta dos veces.
+#   c) Plata: la vista taxi_plata.v_eventos se queda con una fila por
+#      (ride_id, point_idx) y el control de calidad cuenta los repetidos.
+# La primera versión usaba un DoFn con estado por clave; en Dataflow cada
+# lectura de estado iba a Streaming Engine (~7 lecturas por segundo) y el
+# pipeline no alcanzaba el ritmo del tópico (incidente 3 de la bitácora).
 # ---------------------------------------------------------------------------
-class Deduplicar(beam.DoFn):
-    """Recibe (clave, evento). Deja pasar la primera vez que ve la clave y
-    descarta las repeticiones durante DEDUP_RETENCION_S segundos."""
-
-    VISTO = ReadModifyWriteStateSpec("visto", BooleanCoder())
-    LIMPIEZA = TimerSpec("limpieza", TimeDomain.REAL_TIME)
-
-    def __init__(self):
-        self.duplicados = Metrics.counter("calidad", "duplicados_descartados")
-
-    def process(self, elemento, visto=beam.DoFn.StateParam(VISTO),
-                limpieza=beam.DoFn.TimerParam(LIMPIEZA)):
-        _, ev = elemento
-        if visto.read():
-            self.duplicados.inc()
-            return
-        visto.write(True)
-        limpieza.set(Timestamp.now() + Duration(seconds=DEDUP_RETENCION_S))
-        yield ev
-
-    @on_timer(LIMPIEZA)
-    def limpiar(self, visto=beam.DoFn.StateParam(VISTO)):
-        visto.clear()   # libera memoria: la clave ya no se va a repetir
 
 
 # ---------------------------------------------------------------------------
-# 3. Oro P1/P2: resumen por minuto
+# Nota de rendimiento (incidente 4 de la bitácora)
+# Con CombineFn de Python, Dataflow llama al SDK en cada combinación parcial.
+# En la ventana de sesión (que se fusiona a medida que llegan puntos) y en la
+# suma global por minuto (una sola clave) eso trababa los workers ("Stuck
+# state ... KeyedCombiner::Combine"). Por eso los resúmenes se hacen con
+# GroupByKey, que agrupa dentro de Dataflow, y Python procesa cada grupo una
+# sola vez al cerrar la ventana.
 # ---------------------------------------------------------------------------
-class ResumenMinuto(beam.CombineFn):
-    """Acumulador: {ride_id: pasajeros}, suma de incrementos, contadores."""
+FRAGMENTOS_MINUTO = 16    # reparte la clave "minuto" en 16 para no tener una sola clave caliente
+FRAGMENTOS_BRONCE = 4     # 4 archivos por ventana de 5 minutos
+
+
+def fragmento(texto, n):
+    """Fragmento estable (crc32), igual en todos los workers (hash() de Python no lo es)."""
+    return zlib.crc32(texto.encode("utf-8") if isinstance(texto, str) else texto) % n
+
+
+def nombre_disparo(pane):
+    return {0: "ANTICIPADO", 1: "A_TIEMPO", 2: "TARDIO"}.get(pane.timing, "DESCONOCIDO")
+
+
+# ---------------------------------------------------------------------------
+# 3. Oro P1/P2: resumen por minuto (en dos etapas)
+# ---------------------------------------------------------------------------
+class ResumirFragmento(beam.DoFn):
+    """Etapa 1: un fragmento de viajes dentro de un minuto. Como cada viaje cae
+    siempre en el mismo fragmento, los viajes distintos de fragmentos distintos
+    no se repiten y se pueden sumar."""
+
+    def process(self, kv, pane=beam.DoFn.PaneInfoParam):
+        frag, eventos = kv
+        viajes, facturacion, n, pickups, dropoffs = {}, 0.0, 0, 0, 0
+        for ride_id, pasajeros, incremento, estado in eventos:
+            viajes[ride_id] = pasajeros
+            facturacion += incremento
+            n += 1
+            pickups += estado == "pickup"
+            dropoffs += estado == "dropoff"
+        yield {"frag": frag, "disparo": pane.index,
+               "viajes_activos": len(viajes), "pasajeros": sum(viajes.values()),
+               "facturacion": facturacion, "eventos": n, "pickups": pickups, "dropoffs": dropoffs}
+
+
+class SumarFragmentos(beam.CombineFn):
+    """Etapa 2: suma los (a lo sumo 16) resúmenes parciales del minuto. Si un
+    fragmento disparó más de una vez (dato tardío, modo acumulativo), se queda
+    con su último disparo para no contar dos veces."""
 
     def create_accumulator(self):
-        return {"viajes": {}, "facturacion": 0.0, "eventos": 0, "pickups": 0, "dropoffs": 0}
+        return {}
 
-    def add_input(self, acc, ev):
-        acc["viajes"][ev["ride_id"]] = ev["passenger_count"]
-        acc["facturacion"] += ev["meter_increment"]
-        acc["eventos"] += 1
-        acc["pickups"] += ev["ride_status"] == "pickup"
-        acc["dropoffs"] += ev["ride_status"] == "dropoff"
+    def add_input(self, acc, parcial):
+        previo = acc.get(parcial["frag"])
+        if previo is None or parcial["disparo"] >= previo["disparo"]:
+            acc[parcial["frag"]] = parcial
         return acc
 
     def merge_accumulators(self, accs):
-        total = self.create_accumulator()
+        total = {}
         for a in accs:
-            total["viajes"].update(a["viajes"])
-            for k in ("facturacion", "eventos", "pickups", "dropoffs"):
-                total[k] += a[k]
+            for parcial in a.values():
+                self.add_input(total, parcial)
         return total
 
     def extract_output(self, acc):
+        partes = acc.values()
         return {
-            "viajes_activos": len(acc["viajes"]),
-            "pasajeros": sum(acc["viajes"].values()),
-            "facturacion_usd": round(acc["facturacion"], 2),
-            "eventos": acc["eventos"],
-            "pickups": acc["pickups"],
-            "dropoffs": acc["dropoffs"],
+            "viajes_activos": sum(x["viajes_activos"] for x in partes),
+            "pasajeros": sum(x["pasajeros"] for x in partes),
+            "facturacion_usd": round(sum(x["facturacion"] for x in partes), 2),
+            "eventos": sum(x["eventos"] for x in partes),
+            "pickups": sum(x["pickups"] for x in partes),
+            "dropoffs": sum(x["dropoffs"] for x in partes),
         }
 
 
@@ -193,70 +217,77 @@ class AgregarVentanaMinuto(beam.DoFn):
     def process(self, fila, w=beam.DoFn.WindowParam, pane=beam.DoFn.PaneInfoParam):
         fila = dict(fila)
         fila["minuto_inicio"] = ts_a_texto(w.start)
-        fila["disparo"] = {0: "ANTICIPADO", 1: "A_TIEMPO", 2: "TARDIO"}.get(pane.timing, "DESCONOCIDO")
+        fila["disparo"] = nombre_disparo(pane)
         fila["indice_disparo"] = pane.index
         fila["hora_proceso"] = ahora_rfc3339()
         yield fila
 
 
 # ---------------------------------------------------------------------------
-# 4. Oro P3: resumen por viaje (ventana de sesión)
+# 4. Oro P3: resumen por viaje (ventana de sesión + GroupByKey)
 # ---------------------------------------------------------------------------
-class ResumenViaje(beam.CombineFn):
-    def create_accumulator(self):
-        return {"inicio": None, "fin": None, "puntos": 0, "tarifa": 0.0, "pasajeros": 0,
-                "pickup": None, "dropoff": None}
+class ResumirViaje(beam.DoFn):
+    """Recibe (ride_id, puntos de la sesión). Un punto repetido (mismo
+    point_idx) se cuenta una sola vez: deduplicación lógica por viaje."""
 
-    def add_input(self, acc, ev):
-        t = ev["epoch"]
-        acc["inicio"] = t if acc["inicio"] is None else min(acc["inicio"], t)
-        acc["fin"] = t if acc["fin"] is None else max(acc["fin"], t)
-        acc["puntos"] += 1
-        acc["tarifa"] = max(acc["tarifa"], ev["meter_reading"])
-        acc["pasajeros"] = max(acc["pasajeros"], ev["passenger_count"])
-        if ev["ride_status"] in ("pickup", "dropoff"):
-            acc[ev["ride_status"]] = (ev["latitude"], ev["longitude"])
-        return acc
-
-    def merge_accumulators(self, accs):
-        total = self.create_accumulator()
-        for a in accs:
-            if a["inicio"] is None:
-                continue
-            total["inicio"] = a["inicio"] if total["inicio"] is None else min(total["inicio"], a["inicio"])
-            total["fin"] = a["fin"] if total["fin"] is None else max(total["fin"], a["fin"])
-            total["puntos"] += a["puntos"]
-            total["tarifa"] = max(total["tarifa"], a["tarifa"])
-            total["pasajeros"] = max(total["pasajeros"], a["pasajeros"])
-            total["pickup"] = total["pickup"] or a["pickup"]
-            total["dropoff"] = total["dropoff"] or a["dropoff"]
-        return total
-
-    def extract_output(self, acc):
-        return acc
-
-
-class FormatearViaje(beam.DoFn):
     def process(self, kv, pane=beam.DoFn.PaneInfoParam):
-        ride_id, a = kv
+        ride_id, puntos = kv
+        vistos, inicio, fin, tarifa, pasajeros, pickup, dropoff = set(), None, None, 0.0, 0, None, None
+        for epoch, idx, estado, lat, lon, medidor, pas in puntos:
+            if idx in vistos:
+                continue
+            vistos.add(idx)
+            inicio = epoch if inicio is None else min(inicio, epoch)
+            fin = epoch if fin is None else max(fin, epoch)
+            tarifa = max(tarifa, medidor)
+            pasajeros = max(pasajeros, pas)
+            if estado == "pickup":
+                pickup = (lat, lon)
+            elif estado == "dropoff":
+                dropoff = (lat, lon)
         a_texto = lambda t: datetime.fromtimestamp(t, timezone.utc).isoformat()
         yield {
             "ride_id": ride_id,
-            "inicio": a_texto(a["inicio"]),
-            "fin": a_texto(a["fin"]),
-            "duracion_s": round(a["fin"] - a["inicio"], 1),
-            "puntos": a["puntos"],
-            "tarifa_usd": round(a["tarifa"], 2),
-            "pasajeros": a["pasajeros"],
-            "pickup_lat": a["pickup"][0] if a["pickup"] else None,
-            "pickup_lon": a["pickup"][1] if a["pickup"] else None,
-            "dropoff_lat": a["dropoff"][0] if a["dropoff"] else None,
-            "dropoff_lon": a["dropoff"][1] if a["dropoff"] else None,
-            "viaje_completo": bool(a["pickup"] and a["dropoff"]),
-            "disparo": {0: "ANTICIPADO", 1: "A_TIEMPO", 2: "TARDIO"}.get(pane.timing, "DESCONOCIDO"),
+            "inicio": a_texto(inicio),
+            "fin": a_texto(fin),
+            "duracion_s": round(fin - inicio, 1),
+            "puntos": len(vistos),
+            "tarifa_usd": round(tarifa, 2),
+            "pasajeros": pasajeros,
+            "pickup_lat": pickup[0] if pickup else None,
+            "pickup_lon": pickup[1] if pickup else None,
+            "dropoff_lat": dropoff[0] if dropoff else None,
+            "dropoff_lon": dropoff[1] if dropoff else None,
+            "viaje_completo": bool(pickup and dropoff),
+            "disparo": nombre_disparo(pane),
             "indice_disparo": pane.index,
             "hora_proceso": ahora_rfc3339(),
         }
+
+
+# ---------------------------------------------------------------------------
+# 5. Bronce: un archivo comprimido por fragmento y ventana de 5 minutos
+# ---------------------------------------------------------------------------
+class EscribirBronce(beam.DoFn):
+    """Escribe los mensajes crudos tal cual llegaron, en JSON por línea con gzip.
+    Ruta particionada por día y hora: bronce/dt=AAAA-MM-DD/hora=HH/...
+    El nombre es determinista: si Dataflow reintenta, reescribe el mismo archivo."""
+
+    def __init__(self, destino):
+        self.destino = destino
+        self.archivos = Metrics.counter("bronce", "archivos_escritos")
+
+    def process(self, kv, w=beam.DoFn.WindowParam, pane=beam.DoFn.PaneInfoParam):
+        frag, mensajes = kv
+        ini = w.start.to_utc_datetime()
+        ruta = (f"{self.destino}/dt={ini:%Y-%m-%d}/hora={ini:%H}/"
+                f"taxis-{ini:%H%M}-d{pane.index}-f{frag}.jsonl.gz")
+        with FileSystems.create(ruta, compression_type=CompressionTypes.GZIP) as f:
+            for m in mensajes:
+                f.write(m if isinstance(m, bytes) else m.encode("utf-8"))
+                f.write(b"\n")
+        self.archivos.inc()
+        yield ruta
 
 
 def disparador():
@@ -294,11 +325,19 @@ def escribir(pcoll, nombre, tabla, args):
         return (pcoll | f"{nombre} a JSON" >> beam.Map(json.dumps, ensure_ascii=False)
                       | f"{nombre} a archivo" >> beam.io.WriteToText(f"{args.salida_prueba}/{nombre}",
                                                                     file_name_suffix=".jsonl"))
-    return pcoll | f"{nombre} a BigQuery" >> beam.io.WriteToBigQuery(
+    # Antes de escribir se vuelve a la ventana global con el disparador por defecto.
+    # WriteToBigQuery agrupa internamente en lotes; si hereda el disparador
+    # AfterWatermark de las ventanas de oro, dentro de la ventana global esa
+    # marca de agua nunca llega y las filas no se escriben jamás (incidente 5).
+    return (pcoll
+            | f"{nombre}: ventana global" >> beam.WindowInto(
+                window.GlobalWindows(), trigger=trigger.DefaultTrigger(),
+                accumulation_mode=trigger.AccumulationMode.DISCARDING)
+            | f"{nombre} a BigQuery" >> beam.io.WriteToBigQuery(
         table=f"{args.proyecto}:{tabla}",
         create_disposition=beam.io.BigQueryDisposition.CREATE_NEVER,
         write_disposition=beam.io.BigQueryDisposition.WRITE_APPEND,
-        method=beam.io.WriteToBigQuery.Method.STREAMING_INSERTS)
+        method=beam.io.WriteToBigQuery.Method.STREAMING_INSERTS))
 
 
 def construir(p, args):
@@ -311,25 +350,23 @@ def construir(p, args):
             timestamp_attribute="ts")
 
     # --- BRONCE: todo el crudo, antes de cualquier regla --------------------
-    bronce = (crudos
-              | "Bronce: ventana 5 min" >> beam.WindowInto(window.FixedWindows(VENTANA_BRONCE_S))
-              | "Bronce: a texto" >> beam.Map(lambda b: b.decode("utf-8", errors="replace")))
-    if args.prueba:
-        bronce | "Bronce a archivo" >> beam.io.WriteToText(f"{args.salida_prueba}/bronce", file_name_suffix=".jsonl")
-    else:
-        bronce | "Bronce a GCS" >> fileio.WriteToFiles(
-            path=f"gs://{args.bucket}/bronce/",
-            file_naming=fileio.default_file_naming(prefix="taxis", suffix=".jsonl"),
-            shards=2)
+    destino_bronce = (f"{args.salida_prueba}/bronce" if args.prueba else f"gs://{args.bucket}/bronce")
+    (crudos
+     | "Bronce: ventana 5 min" >> beam.WindowInto(
+         window.FixedWindows(VENTANA_BRONCE_S),
+         trigger=trigger.AfterWatermark(late=trigger.AfterProcessingTime(60)),
+         allowed_lateness=Duration(seconds=RETRASO_PERMITIDO_S),
+         accumulation_mode=trigger.AccumulationMode.DISCARDING)
+     | "Bronce: fragmento" >> beam.Map(lambda b: (fragmento(b, FRAGMENTOS_BRONCE), b))
+     | "Bronce: agrupar" >> beam.GroupByKey()
+     | "Bronce: escribir gzip" >> beam.ParDo(EscribirBronce(destino_bronce)))
 
     # --- Validación + dead-letter -------------------------------------------
     resultado = crudos | "Parsear y validar" >> beam.ParDo(ParsearYValidar()).with_outputs("errores", main="validos")
     escribir(resultado.errores, "dead_letter", "taxi_ops.dead_letter", args)
 
     # --- Deduplicación ------------------------------------------------------
-    limpios = (resultado.validos
-               | "Clave ride_id|point_idx" >> beam.Map(lambda e: (f"{e['ride_id']}|{e['point_idx']}", e))
-               | "Deduplicar" >> beam.ParDo(Deduplicar()))
+    limpios = resultado.validos     # deduplicación: ver la sección 2
 
     # --- PLATA: solo inicio y fin de viaje ----------------------------------
     plata = (limpios
@@ -338,19 +375,26 @@ def construir(p, args):
                                                      "hora_proceso": ahora_rfc3339()}))
     escribir(plata, "plata_eventos", "taxi_plata.eventos", args)
 
-    # --- ORO P1/P2: por minuto ----------------------------------------------
+    # --- ORO P1/P2: por minuto (fragmentos -> suma) -------------------------
     minuto = (limpios
               | "Ventana fija 1 min" >> beam.WindowInto(window.FixedWindows(VENTANA_FIJA_S), **disparador())
-              | "Resumen por minuto" >> beam.CombineGlobally(ResumenMinuto()).without_defaults()
+              | "Minuto: fragmento" >> beam.Map(lambda e: (fragmento(e["ride_id"], FRAGMENTOS_MINUTO),
+                                                           (e["ride_id"], e["passenger_count"],
+                                                            e["meter_increment"], e["ride_status"])))
+              | "Minuto: agrupar" >> beam.GroupByKey()
+              | "Minuto: resumir fragmento" >> beam.ParDo(ResumirFragmento())
+              | "Minuto: sumar fragmentos" >> beam.CombineGlobally(SumarFragmentos()).without_defaults()
               | "Agregar minuto" >> beam.ParDo(AgregarVentanaMinuto()))
     escribir(minuto, "oro_minuto", "taxi_oro.minuto", args)
 
     # --- ORO P3: por viaje (sesión) -----------------------------------------
     viajes = (limpios
-              | "Clave ride_id" >> beam.Map(lambda e: (e["ride_id"], e))
+              | "Clave ride_id" >> beam.Map(lambda e: (e["ride_id"], (
+                  e["epoch"], e["point_idx"], e["ride_status"], e["latitude"], e["longitude"],
+                  e["meter_reading"], e["passenger_count"])))
               | "Ventana de sesión" >> beam.WindowInto(window.Sessions(INTERVALO_SESION_S), **disparador())
-              | "Resumen por viaje" >> beam.CombinePerKey(ResumenViaje())
-              | "Formato viaje" >> beam.ParDo(FormatearViaje()))
+              | "Viaje: agrupar" >> beam.GroupByKey()
+              | "Viaje: resumir" >> beam.ParDo(ResumirViaje()))
     escribir(viajes, "oro_viajes", "taxi_oro.viajes", args)
 
 

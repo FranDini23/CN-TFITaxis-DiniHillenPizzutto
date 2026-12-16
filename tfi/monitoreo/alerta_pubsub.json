@@ -1,0 +1,31 @@
+{
+  "displayName": "TFI - Acumulacion en Pub/Sub mayor a 5 min",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "oldest_unacked_message_age > 300 s",
+      "conditionThreshold": {
+        "filter": "resource.type = \"pubsub_subscription\" AND resource.label.subscription_id = \"taxi-dataflow\" AND metric.type = \"pubsub.googleapis.com/subscription/oldest_unacked_message_age\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 300,
+        "duration": "300s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "perSeriesAligner": "ALIGN_MAX"
+          }
+        ]
+      }
+    }
+  ],
+  "notificationChannels": [
+    "projects/cn-tfitaxis-dinihillenpizzutto/notificationChannels/8623024004804303030"
+  ],
+  "alertStrategy": {
+    "autoClose": "1800s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "Se acumulan mensajes sin procesar. Ver si el trabajo esta corriendo y si el autoescalado llego al maximo."
+  }
+}

@@ -67,3 +67,19 @@ SELECT minuto_inicio,
        TIMESTAMP_DIFF(hora_proceso, TIMESTAMP_ADD(minuto_inicio, INTERVAL 1 MINUTE), SECOND) AS latencia_s
 FROM `PROYECTO.taxi_oro.minuto`
 WHERE indice_disparo = 0;
+
+-- PLATA deduplicada: una fila por (ride_id, point_idx). Pub/Sub entrega "al menos una vez";
+-- Dataflow descarta las reentregas con el mismo message_id y esta vista cubre el resto.
+CREATE OR REPLACE VIEW `PROYECTO.taxi_plata.v_eventos` AS
+SELECT * EXCEPT (rn) FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY ride_id, point_idx ORDER BY hora_proceso) AS rn
+  FROM `PROYECTO.taxi_plata.eventos`)
+WHERE rn = 1;
+
+-- Control de calidad: duplicados lógicos que llegaron a plata
+CREATE OR REPLACE VIEW `PROYECTO.taxi_ops.v_duplicados_plata` AS
+SELECT DATE(hora_evento) AS dia, COUNT(1) AS filas,
+       COUNT(DISTINCT CONCAT(ride_id, '|', CAST(point_idx AS STRING))) AS distintas,
+       COUNT(1) - COUNT(DISTINCT CONCAT(ride_id, '|', CAST(point_idx AS STRING))) AS duplicados
+FROM `PROYECTO.taxi_plata.eventos`
+GROUP BY dia;

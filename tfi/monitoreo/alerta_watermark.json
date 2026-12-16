@@ -1,0 +1,17 @@
+{
+  "displayName": "TFI - Marca de agua atrasada mas de 10 min",
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Marca de agua atrasada mas de 10 min",
+    "conditionThreshold": {
+      "filter": "resource.type = \"dataflow_job\" AND metric.type = \"dataflow.googleapis.com/job/data_watermark_age\"",
+      "comparison": "COMPARISON_GT",
+      "thresholdValue": 600,
+      "duration": "300s",
+      "aggregations": [{"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_MAX"}]
+    }
+  }],
+  "notificationChannels": ["projects/cn-tfitaxis-dinihillenpizzutto/notificationChannels/8623024004804303030"],
+  "alertStrategy": {"autoClose": "1800s"},
+  "documentation": {"mimeType": "text/markdown", "content": "Las ventanas de oro no cierran. Revisar registros del trabajo y la suscripcion interna de Pub/Sub."}
+}

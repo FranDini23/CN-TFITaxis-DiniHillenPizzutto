@@ -1,0 +1,17 @@
+{
+  "displayName": "TFI - Retraso del sistema mayor a 5 min",
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Retraso del sistema mayor a 5 min",
+    "conditionThreshold": {
+      "filter": "resource.type = \"dataflow_job\" AND metric.type = \"dataflow.googleapis.com/job/system_lag\"",
+      "comparison": "COMPARISON_GT",
+      "thresholdValue": 300,
+      "duration": "300s",
+      "aggregations": [{"alignmentPeriod": "60s", "perSeriesAligner": "ALIGN_MAX"}]
+    }
+  }],
+  "notificationChannels": ["projects/cn-tfitaxis-dinihillenpizzutto/notificationChannels/8623024004804303030"],
+  "alertStrategy": {"autoClose": "1800s"},
+  "documentation": {"mimeType": "text/markdown", "content": "Revisar workers y autoescalado en la consola de Dataflow. Ver registros con severidad WARNING."}
+}
