@@ -1,0 +1,10 @@
+servicio,costo,moneda,costo_por_hora
+Cloud Dataflow,24.39,USD,0.795
+Cloud Pub/Sub,4.17,USD,0.136
+Networking,0.27,USD,0.009
+BigQuery,0.09,USD,0.003
+Cloud Storage,0.01,USD,0.0
+Compute Engine,0.0,USD,0.0
+Cloud Logging,0.0,USD,0.0
+Dataplex,0.0,USD,0.0
+Cloud Monitoring,0.0,USD,0.0

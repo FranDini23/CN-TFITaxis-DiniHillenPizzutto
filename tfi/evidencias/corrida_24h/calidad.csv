@@ -1,0 +1,6 @@
+control,valor,limite
+Consistencia: inicios contra fines,0.00436,maximo 0.05
+Validez: mensajes rechazados,0.00233,maximo 0.005
+Completitud: minutos con dato,1.0,minimo 0.99
+Rangos: viajes con valores raros,4.6E-4,maximo 0.01
+Unicidad: duplicados en plata,0.0,maximo 0.001

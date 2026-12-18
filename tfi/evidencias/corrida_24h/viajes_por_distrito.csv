@@ -1,0 +1,38 @@
+origen,destino,viajes,duracion_prom_min,tarifa_prom_usd
+Manhattan,Manhattan,300731,10.0,11.27
+Queens,Manhattan,14821,30.0,48.18
+Manhattan,Queens,12257,23.7,36.8
+Manhattan,Brooklyn,9317,19.9,24.3
+Queens,Queens,7293,13.4,19.9
+Queens,Brooklyn,3965,29.1,43.81
+Brooklyn,Brooklyn,3799,9.3,11.93
+Brooklyn,Manhattan,2174,19.3,22.25
+Manhattan,Bronx,1676,20.8,29.14
+Manhattan,EWR,440,30.7,88.13
+Queens,Bronx,414,28.9,51.72
+Brooklyn,Queens,381,20.1,30.37
+Queens,Sin zona,260,30.1,66.36
+Manhattan,Sin zona,253,24.7,66.78
+Bronx,Bronx,146,7.9,11.85
+Bronx,Manhattan,107,14.4,16.25
+Sin zona,Sin zona,54,2.9,58.83
+Sin zona,Manhattan,31,21.4,28.44
+Manhattan,Staten Island,30,37.7,70.98
+Queens,Staten Island,15,48.1,94.78
+EWR,EWR,12,1.4,60.87
+Queens,EWR,11,50.5,130.86
+Brooklyn,Bronx,11,29.0,44.94
+Bronx,Queens,8,18.3,30.84
+Brooklyn,Sin zona,5,19.8,48.05
+Staten Island,Staten Island,4,1.5,4.42
+Sin zona,Bronx,4,9.8,13.8
+Bronx,Brooklyn,4,33.0,44.16
+Sin zona,Queens,4,19.6,27.68
+Brooklyn,EWR,3,32.0,83.99
+Bronx,Sin zona,2,35.1,63.6
+Brooklyn,Staten Island,2,53.2,109.71
+Sin zona,Brooklyn,2,15.1,18.3
+EWR,Manhattan,1,25.9,22.49
+Sin zona,EWR,1,25.2,85.0
+Staten Island,Queens,1,32.6,85.29
+Staten Island,Manhattan,1,29.4,32.8
