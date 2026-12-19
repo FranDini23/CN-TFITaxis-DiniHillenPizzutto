@@ -1,0 +1,65 @@
+# Apaga el pipeline: drena el trabajo (termina lo que esta en curso) y borra la suscripcion.
+# Argumentos opcionales: {"modo": "JOB_STATE_CANCELLED"} para cortar sin drenar.
+main:
+  params: [args]
+  steps:
+    - variables:
+        assign:
+          - sin_trabajos: []
+          - proyecto: ${sys.get_env("GOOGLE_CLOUD_PROJECT_ID")}
+          - modo: ${default(map.get(args, "modo"), "JOB_STATE_DRAINED")}
+          - url_df: ${"https://dataflow.googleapis.com/v1b3/projects/" + proyecto + "/locations/us-central1"}
+          - vueltas: 0
+    - ver_trabajos:
+        call: http.get
+        args:
+          url: ${url_df + "/jobs"}
+          query: {filter: ACTIVE}
+          auth: {type: OAuth2}
+        result: trabajos
+    - detener:
+        for:
+          value: trabajo
+          in: ${default(map.get(trabajos.body, "jobs"), sin_trabajos)}
+          steps:
+            - pedir:
+                call: http.put
+                args:
+                  url: ${url_df + "/jobs/" + trabajo.id}
+                  auth: {type: OAuth2}
+                  body: {requestedState: "${modo}"}
+    - esperar:
+        call: sys.sleep
+        args: {seconds: 30}
+    - revisar:
+        call: http.get
+        args:
+          url: ${url_df + "/jobs"}
+          query: {filter: ACTIVE}
+          auth: {type: OAuth2}
+        result: quedan
+    - sigue:
+        switch:
+          - condition: ${len(default(map.get(quedan.body, "jobs"), sin_trabajos)) == 0}
+            next: borrar_suscripcion
+          - condition: ${vueltas >= 40}
+            raise: "El trabajo no termino de apagarse en 20 minutos"
+    - contar:
+        assign:
+          - vueltas: ${vueltas + 1}
+        next: esperar
+    - borrar_suscripcion:
+        try:
+          call: http.delete
+          args:
+            url: ${"https://pubsub.googleapis.com/v1/projects/" + proyecto + "/subscriptions/taxi-dataflow"}
+            auth: {type: OAuth2}
+        except:
+          as: e
+          steps:
+            - no_existia:
+                switch:
+                  - condition: ${default(map.get(e, "code"), 0) != 404}
+                    raise: ${e}
+    - fin:
+        return: "Pipeline apagado y suscripcion borrada"

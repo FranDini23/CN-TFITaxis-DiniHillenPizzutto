@@ -1,0 +1,4 @@
+NAME: projects/833054716873/locations/us-central1/workflows/taxis-apagar/executions/76e4ef69-476e-4ca5-96a0-c239fdb2cd22
+STATE: SUCCEEDED
+START_TIME: 2026-12-18T19:24:57.328629107Z
+END_TIME: 2026-12-18T19:27:30.203912041Z

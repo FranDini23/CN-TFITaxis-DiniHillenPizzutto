@@ -22,6 +22,7 @@ y escribe los resultados en archivos locales en vez de GCS/BigQuery.
 import argparse
 import json
 import logging
+import time
 import zlib
 from datetime import datetime, timezone
 
@@ -41,6 +42,7 @@ VENTANA_FIJA_S = 60            # P1 y P2: "por minuto"
 INTERVALO_SESION_S = 300       # P3: hueco máximo medido entre puntos = 196 s (p99 = 31 s)
 RETRASO_PERMITIDO_S = 120      # máximo retraso observado = 26 s
 VENTANA_BRONCE_S = 300         # un archivo de bronce cada 5 minutos
+TARDIO_S = 60                  # un mensaje cuenta como tardío si llega más de 60 s después de su hora
 
 # Caja que contiene a Nueva York (control de calidad)
 LAT_MIN, LAT_MAX = 40.45, 40.95
@@ -60,6 +62,48 @@ def ts_a_texto(ts):
 
 
 # ---------------------------------------------------------------------------
+# Registros estructurados en Cloud Logging
+# ---------------------------------------------------------------------------
+class RegistroEstructurado:
+    """Escribe registros con campos propios (jsonPayload) en el registro
+    'taxis-pipeline'. Usa la API REST con google-auth, que ya viene en el worker,
+    para no instalar librerías (los workers no tienen salida a internet).
+    Si el envío falla, deja el mismo JSON en el registro común: un problema de
+    registros nunca frena el pipeline."""
+
+    def __init__(self, proyecto):
+        self.proyecto = proyecto
+        self.sesion = None
+
+    def abrir(self):
+        if not self.proyecto:
+            return
+        try:
+            import google.auth
+            from google.auth.transport.requests import AuthorizedSession
+            cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/logging.write"])
+            self.sesion = AuthorizedSession(cred)
+        except Exception as e:  # pylint: disable=broad-except
+            logging.warning("Sin registros estructurados: %s", e)
+
+    def escribir(self, evento, severidad="INFO", **campos):
+        datos = {"evento": evento, **campos}
+        if self.sesion is not None:
+            try:
+                resp = self.sesion.post(
+                    "https://logging.googleapis.com/v2/entries:write",
+                    json={"logName": f"projects/{self.proyecto}/logs/taxis-pipeline",
+                          "resource": {"type": "global"},
+                          "entries": [{"severity": severidad, "jsonPayload": datos}]},
+                    timeout=5)
+                if resp.ok:
+                    return
+            except Exception:  # pylint: disable=broad-except
+                pass
+        logging.info(json.dumps(datos, ensure_ascii=False))
+
+
+# ---------------------------------------------------------------------------
 # 1. Parseo y validación (con dead-letter)
 # ---------------------------------------------------------------------------
 class ParsearYValidar(beam.DoFn):
@@ -69,12 +113,15 @@ class ParsearYValidar(beam.DoFn):
     def __init__(self):
         self.validos = Metrics.counter("calidad", "mensajes_validos")
         self.leidos = Metrics.counter("calidad", "mensajes_leidos")
+        self.invalidos = Metrics.counter("calidad", "mensajes_invalidos")
+        self.tardios = Metrics.counter("calidad", "mensajes_tardios")
         self.por_motivo = {}
 
     def _error(self, motivo, crudo, ts):
         if motivo not in self.por_motivo:
             self.por_motivo[motivo] = Metrics.counter("calidad", "error_" + motivo)
         self.por_motivo[motivo].inc()
+        self.invalidos.inc()
         return TaggedOutput("errores", {
             "motivo": motivo,
             "mensaje": crudo[:10000],
@@ -84,6 +131,8 @@ class ParsearYValidar(beam.DoFn):
 
     def process(self, crudo, ts=beam.DoFn.TimestampParam):
         self.leidos.inc()
+        if time.time() - ts.micros / 1e6 > TARDIO_S:
+            self.tardios.inc()
         texto = crudo.decode("utf-8", errors="replace") if isinstance(crudo, bytes) else crudo
         try:
             r = json.loads(texto)
@@ -214,12 +263,27 @@ class SumarFragmentos(beam.CombineFn):
 
 
 class AgregarVentanaMinuto(beam.DoFn):
+    def __init__(self, proyecto=None):
+        self.registro = RegistroEstructurado(proyecto)
+        self.correcciones = Metrics.counter("calidad", "correcciones_por_tardios")
+
+    def setup(self):
+        self.registro.abrir()
+
     def process(self, fila, w=beam.DoFn.WindowParam, pane=beam.DoFn.PaneInfoParam):
         fila = dict(fila)
         fila["minuto_inicio"] = ts_a_texto(w.start)
         fila["disparo"] = nombre_disparo(pane)
         fila["indice_disparo"] = pane.index
         fila["hora_proceso"] = ahora_rfc3339()
+        if fila["disparo"] == "TARDIO":
+            self.correcciones.inc()
+        latencia = round(time.time() - w.end.micros / 1e6, 1)
+        self.registro.escribir(
+            "minuto_publicado",
+            severidad="WARNING" if pane.index == 0 and latencia > 120 else "INFO",
+            minuto=fila["minuto_inicio"], disparo=fila["disparo"], latencia_s=latencia,
+            eventos=fila["eventos"], viajes_activos=fila["viajes_activos"])
         yield fila
 
 
@@ -230,11 +294,16 @@ class ResumirViaje(beam.DoFn):
     """Recibe (ride_id, puntos de la sesión). Un punto repetido (mismo
     point_idx) se cuenta una sola vez: deduplicación lógica por viaje."""
 
+    def __init__(self):
+        self.duplicados = Metrics.counter("calidad", "duplicados_descartados")
+
     def process(self, kv, pane=beam.DoFn.PaneInfoParam):
         ride_id, puntos = kv
         vistos, inicio, fin, tarifa, pasajeros, pickup, dropoff = set(), None, None, 0.0, 0, None, None
         for epoch, idx, estado, lat, lon, medidor, pas in puntos:
             if idx in vistos:
+                if pane.index == 0:       # las correcciones releen el viaje entero: no contar dos veces
+                    self.duplicados.inc()
                 continue
             vistos.add(idx)
             inicio = epoch if inicio is None else min(inicio, epoch)
@@ -384,7 +453,7 @@ def construir(p, args):
               | "Minuto: agrupar" >> beam.GroupByKey()
               | "Minuto: resumir fragmento" >> beam.ParDo(ResumirFragmento())
               | "Minuto: sumar fragmentos" >> beam.CombineGlobally(SumarFragmentos()).without_defaults()
-              | "Agregar minuto" >> beam.ParDo(AgregarVentanaMinuto()))
+              | "Agregar minuto" >> beam.ParDo(AgregarVentanaMinuto(None if args.prueba else args.proyecto)))
     escribir(minuto, "oro_minuto", "taxi_oro.minuto", args)
 
     # --- ORO P3: por viaje (sesión) -----------------------------------------

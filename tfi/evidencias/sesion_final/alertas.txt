@@ -1,0 +1,20 @@
+DISPLAY_NAME: TFI - Pipeline detenido (sin metricas 10 min)
+ENABLED: True
+
+DISPLAY_NAME: TFI - Retraso del sistema mayor a 5 min
+ENABLED: True
+
+DISPLAY_NAME: TFI - Marca de agua atrasada mas de 10 min
+ENABLED: True
+
+DISPLAY_NAME: TFI - Tasa de mensajes rechazados mayor a 0,5 %
+ENABLED: True
+
+DISPLAY_NAME: TFI - Acumulacion en Pub/Sub mayor a 5 min
+ENABLED: True
+
+DISPLAY_NAME: TFI - Autoescalado al maximo mas de 30 min
+ENABLED: True
+
+DISPLAY_NAME: TFI - Trabajo de Dataflow fallido
+ENABLED: True

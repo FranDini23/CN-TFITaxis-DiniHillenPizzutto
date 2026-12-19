@@ -1,0 +1,11 @@
+desde,hasta,control,valor,limite,criterio,estado,evaluado
+2026-12-17 14:00:00,2026-12-17 15:00:00,Completitud: minutos con dato,1.0,0.99,minimo,OK,2026-12-18 19:01:24
+2026-12-17 14:00:00,2026-12-17 15:00:00,Consistencia: inicios contra fines,0.00246,0.05,maximo,OK,2026-12-18 19:01:24
+2026-12-17 14:00:00,2026-12-17 15:00:00,Rangos: viajes con valores raros,0.00197,0.01,maximo,OK,2026-12-18 19:01:24
+2026-12-17 14:00:00,2026-12-17 15:00:00,Unicidad: duplicados en plata,0.0,0.001,maximo,OK,2026-12-18 19:01:24
+2026-12-17 14:00:00,2026-12-17 15:00:00,Validez: mensajes rechazados,3.8E-4,0.005,maximo,OK,2026-12-18 19:01:24
+2026-12-16 16:20:00,2026-12-17 23:00:00,Completitud: minutos con dato,1.0,0.99,minimo,OK,2026-12-18 19:01:39
+2026-12-16 16:20:00,2026-12-17 23:00:00,Consistencia: inicios contra fines,0.00436,0.05,maximo,OK,2026-12-18 19:01:39
+2026-12-16 16:20:00,2026-12-17 23:00:00,Rangos: viajes con valores raros,4.6E-4,0.01,maximo,OK,2026-12-18 19:01:39
+2026-12-16 16:20:00,2026-12-17 23:00:00,Unicidad: duplicados en plata,0.0,0.001,maximo,OK,2026-12-18 19:01:39
+2026-12-16 16:20:00,2026-12-17 23:00:00,Validez: mensajes rechazados,0.00233,0.005,maximo,OK,2026-12-18 19:01:39

@@ -1,0 +1,82 @@
+# Enciende el pipeline: crea la suscripcion (si falta) y lanza el trabajo desde la plantilla.
+# Argumentos opcionales: {"topico": "projects/.../topics/..."}. Por defecto, el topico publico.
+main:
+  params: [args]
+  steps:
+    - variables:
+        assign:
+          - sin_trabajos: []
+          - proyecto: ${sys.get_env("GOOGLE_CLOUD_PROJECT_ID")}
+          - region: us-central1
+          - bucket: ${proyecto + "-tfi"}
+          - topico: ${default(map.get(args, "topico"), "projects/pubsub-public-data/topics/taxirides-realtime")}
+          - url_sub: ${"https://pubsub.googleapis.com/v1/projects/" + proyecto + "/subscriptions/taxi-dataflow"}
+          - url_df: ${"https://dataflow.googleapis.com/v1b3/projects/" + proyecto + "/locations/" + region}
+    - ver_trabajos:
+        call: http.get
+        args:
+          url: ${url_df + "/jobs"}
+          query: {filter: ACTIVE}
+          auth: {type: OAuth2}
+        result: trabajos
+    - ya_encendido:
+        switch:
+          - condition: ${len(default(map.get(trabajos.body, "jobs"), sin_trabajos)) > 0}
+            return: ${"Ya hay un trabajo activo - " + trabajos.body.jobs[0].name}
+    - crear_suscripcion:
+        try:
+          call: http.put
+          args:
+            url: ${url_sub}
+            auth: {type: OAuth2}
+            body:
+              topic: ${topico}
+              ackDeadlineSeconds: 60
+              messageRetentionDuration: 86400s
+              expirationPolicy: {}
+        except:
+          as: e
+          steps:
+            - existe:
+                switch:
+                  - condition: ${default(map.get(e, "code"), 0) != 409}
+                    raise: ${e}
+    - revisar_suscripcion:
+        call: http.get
+        args:
+          url: ${url_sub}
+          auth: {type: OAuth2}
+        result: sub
+    - topico_correcto:
+        switch:
+          - condition: ${sub.body.topic != topico}
+            raise: ${"La suscripcion taxi-dataflow apunta a otro topico - " + sub.body.topic}
+    - lanzar:
+        call: http.post
+        args:
+          url: ${url_df + "/templates:launch"}
+          query:
+            gcsPath: ${"gs://" + bucket + "/plantillas/pipeline_taxis"}
+          auth: {type: OAuth2}
+          body:
+            jobName: ${"taxis-" + string(int(sys.now()))}
+            environment:
+              numWorkers: 1
+              maxWorkers: 3
+              machineType: n1-standard-2
+              serviceAccountEmail: ${"sa-dataflow-tfi@" + proyecto + ".iam.gserviceaccount.com"}
+              tempLocation: ${"gs://" + bucket + "/temp"}
+              ipConfiguration: WORKER_IP_PRIVATE
+              enableStreamingEngine: true
+              additionalUserLabels: {tfi: taxis}
+        result: lanzado
+    - registrar:
+        call: sys.log
+        args:
+          severity: INFO
+          json:
+            evento: pipeline_encendido
+            trabajo: ${lanzado.body.job.id}
+            topico: ${topico}
+    - fin:
+        return: ${lanzado.body.job.id}

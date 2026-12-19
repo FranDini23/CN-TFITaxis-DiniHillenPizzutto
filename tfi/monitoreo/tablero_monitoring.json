@@ -1,0 +1,336 @@
+{
+  "displayName": "TFI Taxis - Salud del pipeline",
+  "mosaicLayout": {
+    "columns": 48,
+    "tiles": [
+      {
+        "xPos": 0,
+        "yPos": 0,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Pub/Sub: mensajes pendientes",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"pubsub_subscription\" AND resource.labels.subscription_id=\"taxi-dataflow\" AND metric.type=\"pubsub.googleapis.com/subscription/num_undelivered_messages\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MEAN"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 16,
+        "yPos": 0,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Pub/Sub: antiguedad del mensaje mas viejo (s)",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"pubsub_subscription\" AND resource.labels.subscription_id=\"taxi-dataflow\" AND metric.type=\"pubsub.googleapis.com/subscription/oldest_unacked_message_age\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MAX"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            },
+            "thresholds": [
+              {
+                "value": 300
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 32,
+        "yPos": 0,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Dataflow: retraso del sistema (s)",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"dataflow_job\" AND metric.type=\"dataflow.googleapis.com/job/system_lag\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MAX"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            },
+            "thresholds": [
+              {
+                "value": 300
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 0,
+        "yPos": 14,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Dataflow: frescura de los datos (s)",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"dataflow_job\" AND metric.type=\"dataflow.googleapis.com/job/data_watermark_age\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MAX"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            },
+            "thresholds": [
+              {
+                "value": 120
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 16,
+        "yPos": 14,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Dataflow: mensajes leidos por segundo",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=\"mensajes_leidos\"}[5m]))"
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 32,
+        "yPos": 14,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Dataflow: vCPU en uso",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"dataflow_job\" AND metric.type=\"dataflow.googleapis.com/job/current_num_vcpus\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MAX"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 0,
+        "yPos": 28,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Workers: uso de CPU",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MEAN"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 16,
+        "yPos": 28,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Datos: proporcion de mensajes rechazados",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=~\"error_.+\"}[5m])) / sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=\"mensajes_leidos\"}[5m]))"
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            },
+            "thresholds": [
+              {
+                "value": 0.005
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 32,
+        "yPos": 28,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Datos: invalidos y tardios por segundo",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=\"mensajes_invalidos\"}[5m]))"
+                },
+                "plotType": "LINE"
+              },
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(rate({\"__name__\"=\"dataflow.googleapis.com/job/user_counter\",\"metric_name\"=\"mensajes_tardios\"}[5m]))"
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 0,
+        "yPos": 42,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "BigQuery: filas cargadas",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"bigquery_dataset\" AND metric.type=\"bigquery.googleapis.com/storage/uploaded_row_count\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MEAN"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 16,
+        "yPos": 42,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "BigQuery: bytes facturados por consultas",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "timeSeriesFilter": {
+                    "filter": "resource.type=\"global\" AND metric.type=\"bigquery.googleapis.com/query/scanned_bytes_billed\"",
+                    "aggregation": {
+                      "alignmentPeriod": "60s",
+                      "perSeriesAligner": "ALIGN_MEAN"
+                    }
+                  }
+                },
+                "plotType": "LINE"
+              }
+            ],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 32,
+        "yPos": 42,
+        "width": 16,
+        "height": 14,
+        "widget": {
+          "title": "Errores de Dataflow y BigQuery",
+          "logsPanel": {
+            "filter": "severity>=ERROR AND (resource.type=\"dataflow_step\" OR resource.type=\"bigquery_project\" OR resource.type=\"bigquery_resource\" OR resource.type=\"bigquery_dataset\")"
+          }
+        }
+      }
+    ]
+  }
+}

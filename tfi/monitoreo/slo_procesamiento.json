@@ -1,0 +1,17 @@
+{
+  "displayName": "Procesamiento: 99% de los minutos con retraso menor a 1 min",
+  "goal": 0.99,
+  "rollingPeriod": "86400s",
+  "serviceLevelIndicator": {
+    "windowsBased": {
+      "windowPeriod": "60s",
+      "metricMeanInRange": {
+        "timeSeries": "resource.type=\"dataflow_job\" AND metric.type=\"dataflow.googleapis.com/job/system_lag\"",
+        "range": {
+          "min": 0,
+          "max": 60
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "displayName": "Frescura: 95% de los minutos con datos de menos de 2 min",
+  "goal": 0.95,
+  "rollingPeriod": "86400s",
+  "serviceLevelIndicator": {
+    "windowsBased": {
+      "windowPeriod": "60s",
+      "metricMeanInRange": {
+        "timeSeries": "resource.type=\"dataflow_job\" AND metric.type=\"dataflow.googleapis.com/job/data_watermark_age\"",
+        "range": {
+          "min": 0,
+          "max": 120
+        }
+      }
+    }
+  }
+}

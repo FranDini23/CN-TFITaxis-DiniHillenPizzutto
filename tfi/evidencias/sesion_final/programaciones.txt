@@ -1,0 +1,17 @@
+ID: taxis-encender
+LOCATION: us-central1
+SCHEDULE (TZ): 0 9 * * 1-5 (America/Argentina/Buenos_Aires)
+TARGET_TYPE: HTTP
+STATE: PAUSED
+
+ID: taxis-apagar
+LOCATION: us-central1
+SCHEDULE (TZ): 0 12 * * 1-5 (America/Argentina/Buenos_Aires)
+TARGET_TYPE: HTTP
+STATE: PAUSED
+
+ID: taxis-lotes
+LOCATION: us-central1
+SCHEDULE (TZ): 5 * * * * (America/Argentina/Buenos_Aires)
+TARGET_TYPE: HTTP
+STATE: ENABLED

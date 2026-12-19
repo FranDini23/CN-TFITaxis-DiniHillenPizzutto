@@ -1,0 +1,49 @@
+# Lotes sobre oro: metricas por hora, controles de calidad y, si se pide, reproceso de una hora.
+# Sin argumentos procesa la hora anterior completa. Argumentos opcionales (hora UTC):
+#   {"desde": "2026-12-17 14:00:00", "hasta": "2026-12-17 15:00:00", "reprocesar_carpeta": "bronce"}
+main:
+  params: [args]
+  steps:
+    - variables:
+        assign:
+          - proyecto: ${sys.get_env("GOOGLE_CLOUD_PROJECT_ID")}
+          - fin_hora: ${int(sys.now()) - int(sys.now()) % 3600}
+          - desde: ${default(map.get(args, "desde"), time.format(fin_hora - 3600))}
+          - hasta: ${default(map.get(args, "hasta"), time.format(fin_hora))}
+          - carpeta: ${default(map.get(args, "reprocesar_carpeta"), "")}
+          - periodo: ${"(TIMESTAMP '" + desde + "', TIMESTAMP '" + hasta + "')"}
+    - reproceso:
+        switch:
+          - condition: ${carpeta != ""}
+            steps:
+              - reprocesar:
+                  call: ejecutar
+                  args:
+                    proyecto: ${proyecto}
+                    sql: ${"CALL `" + proyecto + ".taxi_oro.reprocesar_hora`('" + carpeta + "', TIMESTAMP '" + desde + "')"}
+    - metricas:
+        call: ejecutar
+        args:
+          proyecto: ${proyecto}
+          sql: ${"CALL `" + proyecto + ".taxi_oro.lote_horario`" + periodo}
+    - calidad:
+        call: ejecutar
+        args:
+          proyecto: ${proyecto}
+          sql: ${"CALL `" + proyecto + ".taxi_ops.control_calidad`" + periodo}
+    - fin:
+        return: ${"Lote listo - " + desde + " a " + hasta}
+
+ejecutar:
+  params: [proyecto, sql]
+  steps:
+    - correr:
+        call: googleapis.bigquery.v2.jobs.insert
+        args:
+          projectId: ${proyecto}
+          body:
+            jobReference: {location: us-central1}
+            configuration:
+              query:
+                query: ${sql}
+                useLegacySql: false
