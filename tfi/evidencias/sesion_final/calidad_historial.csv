@@ -9,3 +9,18 @@ desde,hasta,control,valor,limite,criterio,estado,evaluado
 2026-12-16 16:20:00,2026-12-17 23:00:00,Rangos: viajes con valores raros,4.6E-4,0.01,maximo,OK,2026-12-18 19:01:39
 2026-12-16 16:20:00,2026-12-17 23:00:00,Unicidad: duplicados en plata,0.0,0.001,maximo,OK,2026-12-18 19:01:39
 2026-12-16 16:20:00,2026-12-17 23:00:00,Validez: mensajes rechazados,0.00233,0.005,maximo,OK,2026-12-18 19:01:39
+2026-12-19 13:00:00,2026-12-19 14:00:00,Completitud: minutos con dato,0.13333,0.99,minimo,ALERTA,2026-12-19 14:05:07
+2026-12-19 13:00:00,2026-12-19 14:00:00,Consistencia: inicios contra fines,0.24766,0.05,maximo,ALERTA,2026-12-19 14:05:07
+2026-12-19 13:00:00,2026-12-19 14:00:00,Rangos: viajes con valores raros,0.0,0.01,maximo,OK,2026-12-19 14:05:07
+2026-12-19 13:00:00,2026-12-19 14:00:00,Unicidad: duplicados en plata,0.0,0.001,maximo,OK,2026-12-19 14:05:07
+2026-12-19 13:00:00,2026-12-19 14:00:00,Validez: mensajes rechazados,0.0,0.005,maximo,OK,2026-12-19 14:05:07
+2026-12-19 14:00:00,2026-12-19 15:00:00,Completitud: minutos con dato,0.88333,0.99,minimo,ALERTA,2026-12-19 15:05:14
+2026-12-19 14:00:00,2026-12-19 15:00:00,Consistencia: inicios contra fines,0.02247,0.05,maximo,OK,2026-12-19 15:05:14
+2026-12-19 14:00:00,2026-12-19 15:00:00,Rangos: viajes con valores raros,0.0016,0.01,maximo,OK,2026-12-19 15:05:14
+2026-12-19 14:00:00,2026-12-19 15:00:00,Unicidad: duplicados en plata,0.0,0.001,maximo,OK,2026-12-19 15:05:14
+2026-12-19 14:00:00,2026-12-19 15:00:00,Validez: mensajes rechazados,0.01079,0.005,maximo,ALERTA,2026-12-19 15:05:14
+2026-12-19 15:00:00,2026-12-19 16:00:00,Completitud: minutos con dato,0.81667,0.99,minimo,ALERTA,2026-12-19 16:05:08
+2026-12-19 15:00:00,2026-12-19 16:00:00,Consistencia: inicios contra fines,0.02794,0.05,maximo,OK,2026-12-19 16:05:08
+2026-12-19 15:00:00,2026-12-19 16:00:00,Rangos: viajes con valores raros,0.00181,0.01,maximo,OK,2026-12-19 16:05:08
+2026-12-19 15:00:00,2026-12-19 16:00:00,Unicidad: duplicados en plata,0.0,0.001,maximo,OK,2026-12-19 16:05:08
+2026-12-19 15:00:00,2026-12-19 16:00:00,Validez: mensajes rechazados,0.0,0.005,maximo,OK,2026-12-19 16:05:08

@@ -1,0 +1,152 @@
+NAME: mensajes_validos
+SCALAR: 1045785
+
+NAME: mensajes_leidos
+SCALAR: 1059130
+
+NAME: mensajes_tardios
+SCALAR: 73035
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 2
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 3146
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 12
+
+NAME: batch_latency_ms_MAX
+SCALAR: 11391
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 89
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 3146
+
+NAME: archivos_escritos
+SCALAR: 72
+
+NAME: correcciones_por_tardios
+SCALAR: 142
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 24
+
+NAME: batch_latency_ms_MAX
+SCALAR: 1462
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 246
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 189
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 1
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 189
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 12
+
+NAME: batch_latency_ms_MAX
+SCALAR: 1307
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 73
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 2748
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 2
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 2748
+
+NAME: mensajes_invalidos
+SCALAR: 13345
+
+NAME: error_tarifa_negativa
+SCALAR: 2669
+
+NAME: error_fuera_de_nueva_york
+SCALAR: 2670
+
+NAME: error_campo_faltante
+SCALAR: 2669
+
+NAME: error_estado_desconocido
+SCALAR: 2668
+
+NAME: error_json_invalido
+SCALAR: 2669
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 2
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 13339
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 10
+
+NAME: batch_latency_ms_MAX
+SCALAR: 1870
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 55
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 13339

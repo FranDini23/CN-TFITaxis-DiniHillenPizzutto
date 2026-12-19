@@ -1,26 +1,11 @@
-NAME: mensajes_validos
-SCALAR: 401889
+NAME: mensajes_leidos
+SCALAR: 1923600
 
 NAME: mensajes_tardios
-SCALAR: 133059
+SCALAR: 1067540
 
-NAME: mensajes_leidos
-SCALAR: 401889
-
-NAME: batch_latency_ms
-SCALAR: 
-
-NAME: batch_latency_ms_MIN
-SCALAR: 16
-
-NAME: batch_latency_ms_MAX
-SCALAR: 3076
-
-NAME: batch_latency_ms_MEAN
-SCALAR: 125
-
-NAME: batch_latency_ms_COUNT
-SCALAR: 1141
+NAME: mensajes_validos
+SCALAR: 1923600
 
 NAME: batch_size
 SCALAR: 
@@ -29,28 +14,43 @@ NAME: batch_size_MIN
 SCALAR: 1
 
 NAME: batch_size_MAX
-SCALAR: 4
+SCALAR: 9
 
 NAME: batch_size_MEAN
 SCALAR: 1
 
 NAME: batch_size_COUNT
-SCALAR: 1141
+SCALAR: 4059
 
 NAME: batch_latency_ms
 SCALAR: 
 
 NAME: batch_latency_ms_MIN
-SCALAR: 20
+SCALAR: 7
 
 NAME: batch_latency_ms_MAX
-SCALAR: 1644
+SCALAR: 2421
 
 NAME: batch_latency_ms_MEAN
-SCALAR: 281
+SCALAR: 67
 
 NAME: batch_latency_ms_COUNT
-SCALAR: 77
+SCALAR: 4589
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 5
+
+NAME: batch_latency_ms_MAX
+SCALAR: 2436
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 50
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 6818
 
 NAME: batch_size
 SCALAR: 
@@ -59,34 +59,19 @@ NAME: batch_size_MIN
 SCALAR: 1
 
 NAME: batch_size_MAX
-SCALAR: 1
+SCALAR: 7
 
 NAME: batch_size_MEAN
 SCALAR: 1
 
 NAME: batch_size_COUNT
-SCALAR: 77
+SCALAR: 5554
 
 NAME: archivos_escritos
-SCALAR: 32
+SCALAR: 136
 
 NAME: correcciones_por_tardios
-SCALAR: 57
-
-NAME: batch_latency_ms
-SCALAR: 
-
-NAME: batch_latency_ms_MIN
-SCALAR: 10
-
-NAME: batch_latency_ms_MAX
-SCALAR: 1889
-
-NAME: batch_latency_ms_MEAN
-SCALAR: 104
-
-NAME: batch_latency_ms_COUNT
-SCALAR: 1898
+SCALAR: 171
 
 NAME: batch_size
 SCALAR: 
@@ -95,10 +80,79 @@ NAME: batch_size_MIN
 SCALAR: 1
 
 NAME: batch_size_MAX
-SCALAR: 4
+SCALAR: 2
 
 NAME: batch_size_MEAN
 SCALAR: 1
 
 NAME: batch_size_COUNT
-SCALAR: 1898
+SCALAR: 254
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 11
+
+NAME: batch_latency_ms_MAX
+SCALAR: 2303
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 265
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 264
+
+NAME: rows_failed_per_batch
+SCALAR: 
+
+NAME: rows_failed_per_batch_MIN
+SCALAR: 1
+
+NAME: rows_failed_per_batch_MAX
+SCALAR: 6
+
+NAME: rows_failed_per_batch_MEAN
+SCALAR: 1
+
+NAME: rows_failed_per_batch_COUNT
+SCALAR: 530
+
+NAME: cumulativeThrottlingSeconds
+SCALAR: 23002
+
+NAME: rows_failed_per_batch
+SCALAR: 
+
+NAME: rows_failed_per_batch_MIN
+SCALAR: 1
+
+NAME: rows_failed_per_batch_MAX
+SCALAR: 7
+
+NAME: rows_failed_per_batch_MEAN
+SCALAR: 1
+
+NAME: rows_failed_per_batch_COUNT
+SCALAR: 1264
+
+NAME: cumulativeThrottlingSeconds
+SCALAR: 10733
+
+NAME: cumulativeThrottlingSeconds
+SCALAR: 153
+
+NAME: rows_failed_per_batch
+SCALAR: 
+
+NAME: rows_failed_per_batch_MIN
+SCALAR: 1
+
+NAME: rows_failed_per_batch_MAX
+SCALAR: 1
+
+NAME: rows_failed_per_batch_MEAN
+SCALAR: 1
+
+NAME: rows_failed_per_batch_COUNT
+SCALAR: 10

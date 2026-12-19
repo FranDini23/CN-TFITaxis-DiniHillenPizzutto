@@ -1,0 +1,104 @@
+NAME: mensajes_leidos
+SCALAR: 746342
+
+NAME: mensajes_tardios
+SCALAR: 626832
+
+NAME: mensajes_validos
+SCALAR: 746342
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 8
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 1269
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 13
+
+NAME: batch_latency_ms_MAX
+SCALAR: 2421
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 99
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 1269
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 11
+
+NAME: batch_latency_ms_MAX
+SCALAR: 2436
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 77
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 1790
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 3
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 1790
+
+NAME: archivos_escritos
+SCALAR: 56
+
+NAME: correcciones_por_tardios
+SCALAR: 45
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 2
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 78
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 23
+
+NAME: batch_latency_ms_MAX
+SCALAR: 2303
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 581
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 78

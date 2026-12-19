@@ -1,16 +1,16 @@
 [
   {
-    "insertId": "1m1rjnae3sdo0",
+    "insertId": "82m4v8f17klsp",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 19679,
-      "latencia_s": 34.4,
-      "minuto": "2026-12-18T19:22:00+00:00",
-      "viajes_activos": 365
+      "eventos": 22227,
+      "latencia_s": 29.3,
+      "minuto": "2026-12-19T16:18:00+00:00",
+      "viajes_activos": 419
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:23:34.408748314Z",
+    "receiveTimestamp": "2026-12-19T16:19:29.343322278Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -18,20 +18,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:23:34.408748314Z"
+    "timestamp": "2026-12-19T16:19:29.343322278Z"
   },
   {
-    "insertId": "ypezjoe41fw0",
+    "insertId": "1ifoukgezhm1a",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 19565,
-      "latencia_s": 154.3,
-      "minuto": "2026-12-18T19:20:00+00:00",
-      "viajes_activos": 365
+      "eventos": 21492,
+      "latencia_s": 149.2,
+      "minuto": "2026-12-19T16:16:00+00:00",
+      "viajes_activos": 401
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:23:34.311346593Z",
+    "receiveTimestamp": "2026-12-19T16:19:29.245608251Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -39,20 +39,125 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:23:34.311346593Z"
+    "timestamp": "2026-12-19T16:19:29.245608251Z"
   },
   {
-    "insertId": "18z9m1mf10hjhn",
+    "insertId": "paa6n1egkmi5",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 19565,
+      "eventos": 21492,
+      "latencia_s": 147.4,
+      "minuto": "2026-12-19T16:16:00+00:00",
+      "viajes_activos": 401
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:19:27.454443123Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:19:27.454443123Z"
+  },
+  {
+    "insertId": "1xpbko8ewsuk9",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 21492,
+      "latencia_s": 147.1,
+      "minuto": "2026-12-19T16:16:00+00:00",
+      "viajes_activos": 401
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:19:27.169767994Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:19:27.169767994Z"
+  },
+  {
+    "insertId": "12mcqh4ey3uej",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 22120,
+      "latencia_s": 33.4,
+      "minuto": "2026-12-19T16:17:00+00:00",
+      "viajes_activos": 408
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:18:33.400211249Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:18:33.400211249Z"
+  },
+  {
+    "insertId": "1o87ykuenc8gs",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20621,
+      "latencia_s": 153.2,
+      "minuto": "2026-12-19T16:15:00+00:00",
+      "viajes_activos": 394
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:18:33.259634851Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:18:33.259634851Z"
+  },
+  {
+    "insertId": "1hv2slkf10oxwu",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20621,
+      "latencia_s": 151.3,
+      "minuto": "2026-12-19T16:15:00+00:00",
+      "viajes_activos": 394
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:18:31.354707456Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:18:31.354707456Z"
+  },
+  {
+    "insertId": "ctn1ukf10mvtn",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20621,
       "latencia_s": 151,
-      "minuto": "2026-12-18T19:20:00+00:00",
-      "viajes_activos": 365
+      "minuto": "2026-12-19T16:15:00+00:00",
+      "viajes_activos": 394
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:23:31.073210903Z",
+    "receiveTimestamp": "2026-12-19T16:18:31.042559125Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -60,62 +165,671 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:23:31.073210903Z"
+    "timestamp": "2026-12-19T16:18:31.042559125Z"
   },
   {
-    "insertId": "1fy4iqfe4f7zr",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19565,
-      "latencia_s": 150.3,
-      "minuto": "2026-12-18T19:20:00+00:00",
-      "viajes_activos": 365
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:23:30.296715482Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:23:30.296715482Z"
-  },
-  {
-    "insertId": "1iy2huqf2dei5d",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19610,
-      "latencia_s": 158.4,
-      "minuto": "2026-12-18T19:19:00+00:00",
-      "viajes_activos": 371
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:22:38.455253765Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:22:38.455253765Z"
-  },
-  {
-    "insertId": "1axkbqseuoxhq",
+    "insertId": "wrhkowf12e4zm",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 19737,
-      "latencia_s": 38.3,
-      "minuto": "2026-12-18T19:21:00+00:00",
+      "eventos": 21492,
+      "latencia_s": 34.4,
+      "minuto": "2026-12-19T16:16:00+00:00",
+      "viajes_activos": 401
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:17:34.387709683Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:17:34.387709683Z"
+  },
+  {
+    "insertId": "12bdfu1f13z4gh",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19914,
+      "latencia_s": 154.2,
+      "minuto": "2026-12-19T16:14:00+00:00",
+      "viajes_activos": 376
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:17:34.269300824Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:17:34.269300824Z"
+  },
+  {
+    "insertId": "1h9zavff1cpzeq",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19914,
+      "latencia_s": 151.4,
+      "minuto": "2026-12-19T16:14:00+00:00",
+      "viajes_activos": 376
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:17:31.379707484Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:17:31.379707484Z"
+  },
+  {
+    "insertId": "lz6jaze9r1b8",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19914,
+      "latencia_s": 151,
+      "minuto": "2026-12-19T16:14:00+00:00",
+      "viajes_activos": 376
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:17:31.069895690Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:17:31.069895690Z"
+  },
+  {
+    "insertId": "ukew01etejbk",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 20621,
+      "latencia_s": 32.3,
+      "minuto": "2026-12-19T16:15:00+00:00",
+      "viajes_activos": 394
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:16:32.319437001Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:16:32.319437001Z"
+  },
+  {
+    "insertId": "ogqv3jeyixc2",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19420,
+      "latencia_s": 152.2,
+      "minuto": "2026-12-19T16:13:00+00:00",
+      "viajes_activos": 370
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:16:32.210306215Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:16:32.210306215Z"
+  },
+  {
+    "insertId": "m5bkiex05t0",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19420,
+      "latencia_s": 150.1,
+      "minuto": "2026-12-19T16:13:00+00:00",
+      "viajes_activos": 370
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:16:30.108320558Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:16:30.108320558Z"
+  },
+  {
+    "insertId": "1n421f0f14prbx",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19420,
+      "latencia_s": 149.8,
+      "minuto": "2026-12-19T16:13:00+00:00",
+      "viajes_activos": 370
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:16:29.838335614Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:16:29.838335614Z"
+  },
+  {
+    "insertId": "1i44oxset5iec",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19901,
+      "latencia_s": 152.3,
+      "minuto": "2026-12-19T16:12:00+00:00",
+      "viajes_activos": 386
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:15:32.313287169Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:15:32.313287169Z"
+  },
+  {
+    "insertId": "1rtw9gdf109fyt",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 19914,
+      "latencia_s": 32.2,
+      "minuto": "2026-12-19T16:14:00+00:00",
+      "viajes_activos": 376
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:15:32.208086614Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:15:32.208086614Z"
+  },
+  {
+    "insertId": "p0osdieo2n6o",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19901,
+      "latencia_s": 149.5,
+      "minuto": "2026-12-19T16:12:00+00:00",
+      "viajes_activos": 386
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:15:29.498273647Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:15:29.498273647Z"
+  },
+  {
+    "insertId": "1hv76tteu8yu4",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19901,
+      "latencia_s": 148.9,
+      "minuto": "2026-12-19T16:12:00+00:00",
+      "viajes_activos": 386
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:15:28.957184864Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:15:28.957184864Z"
+  },
+  {
+    "insertId": "82m4v8f17f7a2",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19838,
+      "latencia_s": 179.4,
+      "minuto": "2026-12-19T16:11:00+00:00",
+      "viajes_activos": 382
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:59.451739483Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:59.451739483Z"
+  },
+  {
+    "insertId": "aumth0f1agjzd",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 19420,
+      "latencia_s": 59.3,
+      "minuto": "2026-12-19T16:13:00+00:00",
+      "viajes_activos": 370
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:59.353850254Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:59.353850254Z"
+  },
+  {
+    "insertId": "3ngp53ew5gyw",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19838,
+      "latencia_s": 176.1,
+      "minuto": "2026-12-19T16:11:00+00:00",
+      "viajes_activos": 382
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:56.129124490Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:56.129124490Z"
+  },
+  {
+    "insertId": "1xpbko8ewnc9a",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19838,
+      "latencia_s": 175.9,
+      "minuto": "2026-12-19T16:11:00+00:00",
+      "viajes_activos": 382
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:55.874711405Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:55.874711405Z"
+  },
+  {
+    "insertId": "sn0j8seyyv9n",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19838,
+      "latencia_s": 175.6,
+      "minuto": "2026-12-19T16:11:00+00:00",
+      "viajes_activos": 382
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:55.652811383Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:55.652811383Z"
+  },
+  {
+    "insertId": "f01ai5f10mj4u",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 213.8,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:33.790847465Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:33.790847465Z"
+  },
+  {
+    "insertId": "h8h27yf16oywx",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 19901,
+      "latencia_s": 93.7,
+      "minuto": "2026-12-19T16:12:00+00:00",
+      "viajes_activos": 386
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:33.707250205Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:33.707250205Z"
+  },
+  {
+    "insertId": "1ojn1xpezdf0a",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 19838,
+      "latencia_s": 153.6,
+      "minuto": "2026-12-19T16:11:00+00:00",
+      "viajes_activos": 382
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:33.616096582Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:14:33.616096582Z"
+  },
+  {
+    "insertId": "qnmz4deuh4dr",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19740,
+      "latencia_s": 273.5,
+      "minuto": "2026-12-19T16:09:00+00:00",
+      "viajes_activos": 368
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:33.482314302Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:33.482314302Z"
+  },
+  {
+    "insertId": "z91t40ezm4w0",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19740,
+      "latencia_s": 271,
+      "minuto": "2026-12-19T16:09:00+00:00",
+      "viajes_activos": 368
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:31.016174853Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:31.016174853Z"
+  },
+  {
+    "insertId": "1hvvogeezegqp",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 210.9,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:30.926801427Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:30.926801427Z"
+  },
+  {
+    "insertId": "bxw6d9f118iv1",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19740,
+      "latencia_s": 269.7,
+      "minuto": "2026-12-19T16:09:00+00:00",
+      "viajes_activos": 368
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:29.691668990Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:29.691668990Z"
+  },
+  {
+    "insertId": "q3no3dewpul7",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 209.6,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:29.580141072Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:29.580141072Z"
+  },
+  {
+    "insertId": "eflkqgel9e74",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 200.2,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:20.182932525Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:20.182932525Z"
+  },
+  {
+    "insertId": "1mbu48oew6jbn",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 198.2,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:18.237638485Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:18.237638485Z"
+  },
+  {
+    "insertId": "1soluelev1gja",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 196.8,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:16.851692384Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:16.851692384Z"
+  },
+  {
+    "insertId": "1vqkvmqf10vdyk",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19740,
+      "latencia_s": 256.7,
+      "minuto": "2026-12-19T16:09:00+00:00",
+      "viajes_activos": 368
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:16.745635137Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:16.745635137Z"
+  },
+  {
+    "insertId": "lpehbvey46ar",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19740,
+      "latencia_s": 253.2,
+      "minuto": "2026-12-19T16:09:00+00:00",
+      "viajes_activos": 368
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:14:13.180464701Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:14:13.180464701Z"
+  },
+  {
+    "insertId": "wsbpc4ebmxa4",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 20199,
+      "latencia_s": 177.4,
+      "minuto": "2026-12-19T16:10:00+00:00",
+      "viajes_activos": 377
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:57.435228774Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:57.435228774Z"
+  },
+  {
+    "insertId": "6e9vb6eseu97",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19745,
+      "latencia_s": 297.3,
+      "minuto": "2026-12-19T16:08:00+00:00",
       "viajes_activos": 364
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:22:38.334256216Z",
+    "receiveTimestamp": "2026-12-19T16:13:57.337368882Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -123,20 +837,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:22:38.334256216Z"
+    "timestamp": "2026-12-19T16:13:57.337368882Z"
   },
   {
-    "insertId": "dx1w71e1qc10",
+    "insertId": "17c0a5meycypg",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 19610,
-      "latencia_s": 155.6,
-      "minuto": "2026-12-18T19:19:00+00:00",
-      "viajes_activos": 371
+      "eventos": 19592,
+      "latencia_s": 357.2,
+      "minuto": "2026-12-19T16:07:00+00:00",
+      "viajes_activos": 362
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:22:35.662884534Z",
+    "receiveTimestamp": "2026-12-19T16:13:57.245716275Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -144,83 +858,41 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:22:35.662884534Z"
+    "timestamp": "2026-12-19T16:13:57.245716275Z"
   },
   {
-    "insertId": "8dxu58e1bw4y",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19610,
-      "latencia_s": 154.5,
-      "minuto": "2026-12-18T19:19:00+00:00",
-      "viajes_activos": 371
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:22:34.574517581Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:22:34.574517581Z"
-  },
-  {
-    "insertId": "1cua32wf2sgmy1",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19617,
-      "latencia_s": 162.4,
-      "minuto": "2026-12-18T19:18:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:21:42.400564685Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:21:42.400564685Z"
-  },
-  {
-    "insertId": "kanh57e3yyc7",
+    "insertId": "m8m0aqf12gg4e",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 19565,
-      "latencia_s": 42.2,
-      "minuto": "2026-12-18T19:20:00+00:00",
-      "viajes_activos": 365
+      "eventos": 19740,
+      "latencia_s": 237.1,
+      "minuto": "2026-12-19T16:09:00+00:00",
+      "viajes_activos": 368
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:21:42.295399986Z",
+    "receiveTimestamp": "2026-12-19T16:13:57.141891622Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:21:42.295399986Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:57.141891622Z"
   },
   {
-    "insertId": "lovnae4e29w",
+    "insertId": "1u2vbqmf14ti2z",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 19617,
-      "latencia_s": 158.6,
-      "minuto": "2026-12-18T19:18:00+00:00",
-      "viajes_activos": 385
+      "eventos": 19587,
+      "latencia_s": 417,
+      "minuto": "2026-12-19T16:06:00+00:00",
+      "viajes_activos": 369
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:21:38.671235455Z",
+    "receiveTimestamp": "2026-12-19T16:13:57.013741486Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -228,188 +900,62 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:21:38.671235455Z"
+    "timestamp": "2026-12-19T16:13:57.013741486Z"
   },
   {
-    "insertId": "1v5l2gzfad1kdt",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19617,
-      "latencia_s": 157.9,
-      "minuto": "2026-12-18T19:18:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:21:37.983951021Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:21:37.983951021Z"
-  },
-  {
-    "insertId": "1cuubsif14m4gb",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19617,
-      "latencia_s": 157.3,
-      "minuto": "2026-12-18T19:18:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:21:37.313678199Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:21:37.313678199Z"
-  },
-  {
-    "insertId": "1yhyd5se3o665",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 19617,
-      "latencia_s": 156.6,
-      "minuto": "2026-12-18T19:18:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:21:36.609455165Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:21:36.609455165Z"
-  },
-  {
-    "insertId": "1i5dp6hfa58oba",
+    "insertId": "18zda0qf13asdi",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 19610,
-      "latencia_s": 42.4,
-      "minuto": "2026-12-18T19:19:00+00:00",
-      "viajes_activos": 371
+      "eventos": 19745,
+      "latencia_s": 296.9,
+      "minuto": "2026-12-19T16:08:00+00:00",
+      "viajes_activos": 364
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:20:42.435736261Z",
+    "receiveTimestamp": "2026-12-19T16:13:56.943761589Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:20:42.435736261Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:56.943761589Z"
   },
   {
-    "insertId": "bybuwxe4fmbt",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20333,
-      "latencia_s": 162.2,
-      "minuto": "2026-12-18T19:17:00+00:00",
-      "viajes_activos": 384
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:20:42.276002669Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:20:42.276002669Z"
-  },
-  {
-    "insertId": "j71d7le3r6mo",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20333,
-      "latencia_s": 158.7,
-      "minuto": "2026-12-18T19:17:00+00:00",
-      "viajes_activos": 384
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:20:38.790428461Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:20:38.790428461Z"
-  },
-  {
-    "insertId": "1bhx781f53sko1",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20333,
-      "latencia_s": 158,
-      "minuto": "2026-12-18T19:17:00+00:00",
-      "viajes_activos": 384
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:20:38.022769788Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:20:38.022769788Z"
-  },
-  {
-    "insertId": "b4vruke1bgmb",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20333,
-      "latencia_s": 157,
-      "minuto": "2026-12-18T19:17:00+00:00",
-      "viajes_activos": 384
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:20:37.092733202Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:20:37.092733202Z"
-  },
-  {
-    "insertId": "134o6ywe1lsjs",
+    "insertId": "jpu9dyf1aoe02",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 19617,
-      "latencia_s": 45,
-      "minuto": "2026-12-18T19:18:00+00:00",
-      "viajes_activos": 385
+      "eventos": 19592,
+      "latencia_s": 356.8,
+      "minuto": "2026-12-19T16:07:00+00:00",
+      "viajes_activos": 362
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:19:45.080389685Z",
+    "receiveTimestamp": "2026-12-19T16:13:56.841425895Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:56.841425895Z"
+  },
+  {
+    "insertId": "1m120v0f16156y",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 19507,
+      "latencia_s": 476.7,
+      "minuto": "2026-12-19T16:05:00+00:00",
+      "viajes_activos": 379
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:56.752728280Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -417,20 +963,41 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:19:45.080389685Z"
+    "timestamp": "2026-12-19T16:13:56.752728280Z"
   },
   {
-    "insertId": "19ab2nueqf062",
+    "insertId": "14pnrqf14389k",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 19587,
+      "latencia_s": 416.6,
+      "minuto": "2026-12-19T16:06:00+00:00",
+      "viajes_activos": 369
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:56.630852841Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:56.630852841Z"
+  },
+  {
+    "insertId": "wit49rey7cvl",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 20347,
-      "latencia_s": 164.9,
-      "minuto": "2026-12-18T19:16:00+00:00",
+      "eventos": 20316,
+      "latencia_s": 536.6,
+      "minuto": "2026-12-19T16:04:00+00:00",
       "viajes_activos": 381
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:19:44.927129408Z",
+    "receiveTimestamp": "2026-12-19T16:13:56.569098963Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -438,41 +1005,83 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:19:44.927129408Z"
+    "timestamp": "2026-12-19T16:13:56.569098963Z"
   },
   {
-    "insertId": "1pbiease4ctgq",
+    "insertId": "118qi78evwwh2",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 19507,
+      "latencia_s": 476.4,
+      "minuto": "2026-12-19T16:05:00+00:00",
+      "viajes_activos": 379
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:56.455473227Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:56.455473227Z"
+  },
+  {
+    "insertId": "fl1yozf16tsap",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 20347,
-      "latencia_s": 161.2,
-      "minuto": "2026-12-18T19:16:00+00:00",
+      "eventos": 20349,
+      "latencia_s": 596.4,
+      "minuto": "2026-12-19T16:03:00+00:00",
+      "viajes_activos": 380
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:56.378646151Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:56.378646151Z"
+  },
+  {
+    "insertId": "by0kc5ey9ig8",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 20316,
+      "latencia_s": 536.3,
+      "minuto": "2026-12-19T16:04:00+00:00",
       "viajes_activos": 381
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:19:41.215208633Z",
+    "receiveTimestamp": "2026-12-19T16:13:56.303026058Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:19:41.215208633Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:56.303026058Z"
   },
   {
-    "insertId": "1n4j3x3e4jugh",
+    "insertId": "scbvp0es681j",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 20347,
-      "latencia_s": 160,
-      "minuto": "2026-12-18T19:16:00+00:00",
-      "viajes_activos": 381
+      "eventos": 20692,
+      "latencia_s": 656.2,
+      "minuto": "2026-12-19T16:02:00+00:00",
+      "viajes_activos": 383
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:19:40.054070119Z",
+    "receiveTimestamp": "2026-12-19T16:13:56.205641357Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -480,146 +1089,83 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:19:40.054070119Z"
+    "timestamp": "2026-12-19T16:13:56.205641357Z"
   },
   {
-    "insertId": "ypfg4sf3sbou2",
+    "insertId": "ly9ix6f13ke01",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 21448,
+      "latencia_s": 716.1,
+      "minuto": "2026-12-19T16:01:00+00:00",
+      "viajes_activos": 402
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:56.128803581Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:56.128803581Z"
+  },
+  {
+    "insertId": "1fn3ocyezvbha",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 20333,
-      "latencia_s": 54.5,
-      "minuto": "2026-12-18T19:17:00+00:00",
-      "viajes_activos": 384
+      "eventos": 20349,
+      "latencia_s": 596,
+      "minuto": "2026-12-19T16:03:00+00:00",
+      "viajes_activos": 380
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:18:54.579898322Z",
+    "receiveTimestamp": "2026-12-19T16:13:56.067486968Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:18:54.579898322Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:56.067486968Z"
   },
   {
-    "insertId": "1gqsmpre42xfy",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20844,
-      "latencia_s": 174.4,
-      "minuto": "2026-12-18T19:15:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:18:54.479724036Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:18:54.479724036Z"
-  },
-  {
-    "insertId": "jpv5mse4c0p6",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20844,
-      "latencia_s": 172.1,
-      "minuto": "2026-12-18T19:15:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:18:52.134946906Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:18:52.134946906Z"
-  },
-  {
-    "insertId": "vklgze3gcfy",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20844,
-      "latencia_s": 159.2,
-      "minuto": "2026-12-18T19:15:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:18:39.278385442Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:18:39.278385442Z"
-  },
-  {
-    "insertId": "gnhnsve1l9fl",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 20844,
-      "latencia_s": 158.4,
-      "minuto": "2026-12-18T19:15:00+00:00",
-      "viajes_activos": 385
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:18:38.469848436Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:18:38.469848436Z"
-  },
-  {
-    "insertId": "fbr59hf1qiied",
+    "insertId": "1km7v9df10hhit",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 20347,
-      "latencia_s": 42,
-      "minuto": "2026-12-18T19:16:00+00:00",
-      "viajes_activos": 381
+      "eventos": 20692,
+      "latencia_s": 656,
+      "minuto": "2026-12-19T16:02:00+00:00",
+      "viajes_activos": 383
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:17:42.091857396Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.990751426Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:17:42.091857396Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:55.990751426Z"
   },
   {
-    "insertId": "1kc289ff7noklr",
+    "insertId": "1adxbedeyfrk5",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 21537,
-      "latencia_s": 161.9,
-      "minuto": "2026-12-18T19:14:00+00:00",
-      "viajes_activos": 400
+      "eventos": 21441,
+      "latencia_s": 775.9,
+      "minuto": "2026-12-19T16:00:00+00:00",
+      "viajes_activos": 392
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:17:41.937610255Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.875199444Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -627,20 +1173,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:17:41.937610255Z"
+    "timestamp": "2026-12-19T16:13:55.875199444Z"
   },
   {
-    "insertId": "1xdku6sfbj9sob",
+    "insertId": "1ipez73f14ojbp",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 21537,
-      "latencia_s": 159.6,
-      "minuto": "2026-12-18T19:14:00+00:00",
-      "viajes_activos": 400
+      "eventos": 21141,
+      "latencia_s": 835.8,
+      "minuto": "2026-12-19T15:59:00+00:00",
+      "viajes_activos": 388
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:17:39.595840255Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.811771827Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -648,104 +1194,41 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:17:39.595840255Z"
+    "timestamp": "2026-12-19T16:13:55.811771827Z"
   },
   {
-    "insertId": "1n3slkme42g7x",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21537,
-      "latencia_s": 158.6,
-      "minuto": "2026-12-18T19:14:00+00:00",
-      "viajes_activos": 400
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:17:38.638691954Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:17:38.638691954Z"
-  },
-  {
-    "insertId": "kasveae4vxby",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21537,
-      "latencia_s": 157.7,
-      "minuto": "2026-12-18T19:14:00+00:00",
-      "viajes_activos": 400
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:17:37.774172054Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:17:37.774172054Z"
-  },
-  {
-    "insertId": "ri1z0ye3ctm0",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21411,
-      "latencia_s": 164.2,
-      "minuto": "2026-12-18T19:13:00+00:00",
-      "viajes_activos": 394
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:16:44.228038312Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:16:44.228038312Z"
-  },
-  {
-    "insertId": "1e6h83e1us9v",
+    "insertId": "4qya2xexvnu9",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 20844,
-      "latencia_s": 44,
-      "minuto": "2026-12-18T19:15:00+00:00",
-      "viajes_activos": 385
+      "eventos": 21448,
+      "latencia_s": 715.7,
+      "minuto": "2026-12-19T16:01:00+00:00",
+      "viajes_activos": 402
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:16:44.103452138Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.705644047Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:16:44.103452138Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:55.705644047Z"
   },
   {
-    "insertId": "a1gs5ne3op78",
+    "insertId": "1ierafjezn2jd",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 21411,
-      "latencia_s": 160.2,
-      "minuto": "2026-12-18T19:13:00+00:00",
-      "viajes_activos": 394
+      "eventos": 21467,
+      "latencia_s": 895.6,
+      "minuto": "2026-12-19T15:58:00+00:00",
+      "viajes_activos": 396
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:16:40.292376982Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.591500709Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -753,188 +1236,62 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:16:40.292376982Z"
+    "timestamp": "2026-12-19T16:13:55.591500709Z"
   },
   {
-    "insertId": "1hm4ie2e4z25j",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21411,
-      "latencia_s": 159.4,
-      "minuto": "2026-12-18T19:13:00+00:00",
-      "viajes_activos": 394
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:16:39.385162003Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:16:39.385162003Z"
-  },
-  {
-    "insertId": "17uasm6f5obusd",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21411,
-      "latencia_s": 158.6,
-      "minuto": "2026-12-18T19:13:00+00:00",
-      "viajes_activos": 394
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:16:38.582892594Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:16:38.582892594Z"
-  },
-  {
-    "insertId": "1d4wi2de3ykif",
+    "insertId": "1j02m79f12t4dh",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 21537,
-      "latencia_s": 47.4,
-      "minuto": "2026-12-18T19:14:00+00:00",
-      "viajes_activos": 400
+      "eventos": 21441,
+      "latencia_s": 775.5,
+      "minuto": "2026-12-19T16:00:00+00:00",
+      "viajes_activos": 392
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:15:47.424475458Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.485535285Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:15:47.424475458Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:55.485535285Z"
   },
   {
-    "insertId": "1u1l430e3v4hx",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21127,
-      "latencia_s": 167.3,
-      "minuto": "2026-12-18T19:12:00+00:00",
-      "viajes_activos": 390
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:15:47.294027732Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:15:47.294027732Z"
-  },
-  {
-    "insertId": "e6h78mdqhtq",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21127,
-      "latencia_s": 163.1,
-      "minuto": "2026-12-18T19:12:00+00:00",
-      "viajes_activos": 390
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:15:43.181677664Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:15:43.181677664Z"
-  },
-  {
-    "insertId": "kuuc4uduufs",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21127,
-      "latencia_s": 162.2,
-      "minuto": "2026-12-18T19:12:00+00:00",
-      "viajes_activos": 390
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:15:42.245718028Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:15:42.245718028Z"
-  },
-  {
-    "insertId": "167l2lje48c8s",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21127,
-      "latencia_s": 161.4,
-      "minuto": "2026-12-18T19:12:00+00:00",
-      "viajes_activos": 390
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:15:41.483368415Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:15:41.483368415Z"
-  },
-  {
-    "insertId": "77q8dff3qu4h8",
+    "insertId": "1bgqt1bf11hini",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 21411,
-      "latencia_s": 45.2,
-      "minuto": "2026-12-18T19:13:00+00:00",
-      "viajes_activos": 394
+      "eventos": 21141,
+      "latencia_s": 835.4,
+      "minuto": "2026-12-19T15:59:00+00:00",
+      "viajes_activos": 388
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:45.197213951Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.378607171Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:45.197213951Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:55.378607171Z"
   },
   {
-    "insertId": "1wkwsvme33twj",
+    "insertId": "1vr658yf13sfcn",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 21538,
-      "latencia_s": 165,
-      "minuto": "2026-12-18T19:11:00+00:00",
-      "viajes_activos": 395
+      "eventos": 22248,
+      "latencia_s": 955.3,
+      "minuto": "2026-12-19T15:57:00+00:00",
+      "viajes_activos": 404
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:45.057802457Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.270035706Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -942,209 +1299,41 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:45.057802457Z"
+    "timestamp": "2026-12-19T16:13:55.270035706Z"
   },
   {
-    "insertId": "3xb4ohf4df4z3",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21538,
-      "latencia_s": 161.8,
-      "minuto": "2026-12-18T19:11:00+00:00",
-      "viajes_activos": 395
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:41.843640664Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:41.843640664Z"
-  },
-  {
-    "insertId": "1bhx781f53iimx",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21538,
-      "latencia_s": 160.9,
-      "minuto": "2026-12-18T19:11:00+00:00",
-      "viajes_activos": 395
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:40.974636331Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:40.974636331Z"
-  },
-  {
-    "insertId": "e5ylize1n41x",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 21538,
-      "latencia_s": 160.2,
-      "minuto": "2026-12-18T19:11:00+00:00",
-      "viajes_activos": 395
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:40.193626499Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:40.193626499Z"
-  },
-  {
-    "insertId": "kasveae4qwzb",
+    "insertId": "10o6latf103dbf",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 21127,
-      "latencia_s": 68,
-      "minuto": "2026-12-18T19:12:00+00:00",
-      "viajes_activos": 390
+      "eventos": 21467,
+      "latencia_s": 895.1,
+      "minuto": "2026-12-19T15:58:00+00:00",
+      "viajes_activos": 396
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:08.024574598Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.144055470Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
       },
       "type": "global"
     },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:08.024574598Z"
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:55.144055470Z"
   },
   {
-    "insertId": "6yl98qf2n3htw",
+    "insertId": "a9s4dof108ndp",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 22421,
-      "latencia_s": 187.8,
-      "minuto": "2026-12-18T19:10:00+00:00",
-      "viajes_activos": 413
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:07.881681589Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:07.881681589Z"
-  },
-  {
-    "insertId": "vekp2edyeef",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 22421,
-      "latencia_s": 185,
-      "minuto": "2026-12-18T19:10:00+00:00",
-      "viajes_activos": 413
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:04.996826694Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:04.996826694Z"
-  },
-  {
-    "insertId": "17met4ge3jg7x",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 22421,
-      "latencia_s": 184.1,
-      "minuto": "2026-12-18T19:10:00+00:00",
-      "viajes_activos": 413
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:04.099257518Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:04.099257518Z"
-  },
-  {
-    "insertId": "7hsc0ce1avwd",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 22421,
-      "latencia_s": 183.4,
-      "minuto": "2026-12-18T19:10:00+00:00",
-      "viajes_activos": 413
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:14:03.421666400Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:14:03.421666400Z"
-  },
-  {
-    "insertId": "3wb29ie16cd9",
-    "jsonPayload": {
-      "disparo": "A_TIEMPO",
-      "evento": "minuto_publicado",
-      "eventos": 21538,
-      "latencia_s": 89.7,
-      "minuto": "2026-12-18T19:11:00+00:00",
-      "viajes_activos": 395
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:29.724415604Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "INFO",
-    "timestamp": "2026-12-18T19:13:29.724415604Z"
-  },
-  {
-    "insertId": "x2bx8ae31hxa",
-    "jsonPayload": {
-      "disparo": "TARDIO",
-      "evento": "minuto_publicado",
-      "eventos": 23243,
-      "latencia_s": 209.6,
-      "minuto": "2026-12-18T19:09:00+00:00",
+      "eventos": 23154,
+      "latencia_s": 1015,
+      "minuto": "2026-12-19T15:56:00+00:00",
       "viajes_activos": 416
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:29.585091726Z",
+    "receiveTimestamp": "2026-12-19T16:13:55.052413962Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1152,20 +1341,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:13:29.585091726Z"
+    "timestamp": "2026-12-19T16:13:55.052413962Z"
   },
   {
-    "insertId": "19a0tjlezi4bi",
+    "insertId": "4666jpf1bbqpa",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 22421,
-      "latencia_s": 149.4,
-      "minuto": "2026-12-18T19:10:00+00:00",
-      "viajes_activos": 413
+      "eventos": 22248,
+      "latencia_s": 924.5,
+      "minuto": "2026-12-19T15:57:00+00:00",
+      "viajes_activos": 404
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:29.460726173Z",
+    "receiveTimestamp": "2026-12-19T16:13:24.558476197Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1173,20 +1362,20 @@
       "type": "global"
     },
     "severity": "WARNING",
-    "timestamp": "2026-12-18T19:13:29.460726173Z"
+    "timestamp": "2026-12-19T16:13:24.558476197Z"
   },
   {
-    "insertId": "ygh10ne3tllt",
+    "insertId": "bdt5mieyqnal",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 23664,
-      "latencia_s": 269.3,
-      "minuto": "2026-12-18T19:08:00+00:00",
-      "viajes_activos": 430
+      "eventos": 23534,
+      "latencia_s": 1044.4,
+      "minuto": "2026-12-19T15:55:00+00:00",
+      "viajes_activos": 425
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:29.353940645Z",
+    "receiveTimestamp": "2026-12-19T16:13:24.444727919Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1194,20 +1383,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:13:29.353940645Z"
+    "timestamp": "2026-12-19T16:13:24.444727919Z"
   },
   {
-    "insertId": "14tizxhe17t1z",
+    "insertId": "1tiyb2ff12nuui",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 24181,
-      "latencia_s": 329.1,
-      "minuto": "2026-12-18T19:07:00+00:00",
-      "viajes_activos": 441
+      "eventos": 24132,
+      "latencia_s": 1104.4,
+      "minuto": "2026-12-19T15:54:00+00:00",
+      "viajes_activos": 443
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:29.168607221Z",
+    "receiveTimestamp": "2026-12-19T16:13:24.375236898Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1215,20 +1404,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:13:29.168607221Z"
+    "timestamp": "2026-12-19T16:13:24.375236898Z"
   },
   {
-    "insertId": "13pb4rae19bpo",
+    "insertId": "t5xop2f16ypx7",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 23243,
-      "latencia_s": 209,
-      "minuto": "2026-12-18T19:09:00+00:00",
+      "eventos": 23154,
+      "latencia_s": 984.3,
+      "minuto": "2026-12-19T15:56:00+00:00",
       "viajes_activos": 416
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:28.980895337Z",
+    "receiveTimestamp": "2026-12-19T16:13:24.295939554Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1236,20 +1425,20 @@
       "type": "global"
     },
     "severity": "WARNING",
-    "timestamp": "2026-12-18T19:13:28.980895337Z"
+    "timestamp": "2026-12-19T16:13:24.295939554Z"
   },
   {
-    "insertId": "1rvhhn2e38y1e",
+    "insertId": "qyrwvvf158y1c",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 23664,
-      "latencia_s": 268.8,
-      "minuto": "2026-12-18T19:08:00+00:00",
-      "viajes_activos": 430
+      "eventos": 23534,
+      "latencia_s": 1044.1,
+      "minuto": "2026-12-19T15:55:00+00:00",
+      "viajes_activos": 425
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:28.866703415Z",
+    "receiveTimestamp": "2026-12-19T16:13:24.174772613Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1257,20 +1446,20 @@
       "type": "global"
     },
     "severity": "WARNING",
-    "timestamp": "2026-12-18T19:13:28.866703415Z"
+    "timestamp": "2026-12-19T16:13:24.174772613Z"
   },
   {
-    "insertId": "1l7846ve3m5d4",
+    "insertId": "1h117rcf13xgna",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 24157,
-      "latencia_s": 388.7,
-      "minuto": "2026-12-18T19:06:00+00:00",
-      "viajes_activos": 448
+      "eventos": 24212,
+      "latencia_s": 1164.1,
+      "minuto": "2026-12-19T15:53:00+00:00",
+      "viajes_activos": 440
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:28.705332054Z",
+    "receiveTimestamp": "2026-12-19T16:13:24.082773603Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1278,41 +1467,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:13:28.705332054Z"
+    "timestamp": "2026-12-19T16:13:24.082773603Z"
   },
   {
-    "insertId": "wrpgdvf8gnzny",
-    "jsonPayload": {
-      "disparo": "A_TIEMPO",
-      "evento": "minuto_publicado",
-      "eventos": 24181,
-      "latencia_s": 328.5,
-      "minuto": "2026-12-18T19:07:00+00:00",
-      "viajes_activos": 441
-    },
-    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:28.533894573Z",
-    "resource": {
-      "labels": {
-        "project_id": "cn-tfitaxis-dinihillenpizzutto"
-      },
-      "type": "global"
-    },
-    "severity": "WARNING",
-    "timestamp": "2026-12-18T19:13:28.533894573Z"
-  },
-  {
-    "insertId": "f0m3o4exsjb2",
+    "insertId": "14k8qpf166y73",
     "jsonPayload": {
       "disparo": "TARDIO",
       "evento": "minuto_publicado",
-      "eventos": 627,
-      "latencia_s": 447.7,
-      "minuto": "2026-12-18T19:05:00+00:00",
-      "viajes_activos": 387
+      "eventos": 26549,
+      "latencia_s": 1224,
+      "minuto": "2026-12-19T15:52:00+00:00",
+      "viajes_activos": 893
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:28.296891120Z",
+    "receiveTimestamp": "2026-12-19T16:13:23.978777351Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1320,20 +1488,20 @@
       "type": "global"
     },
     "severity": "INFO",
-    "timestamp": "2026-12-18T19:13:28.296891120Z"
+    "timestamp": "2026-12-19T16:13:23.978777351Z"
   },
   {
-    "insertId": "8mtf7be40v6y",
+    "insertId": "oqenyof18fusn",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 24157,
-      "latencia_s": 385,
-      "minuto": "2026-12-18T19:06:00+00:00",
-      "viajes_activos": 448
+      "eventos": 24132,
+      "latencia_s": 1103.8,
+      "minuto": "2026-12-19T15:54:00+00:00",
+      "viajes_activos": 443
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:25.069288561Z",
+    "receiveTimestamp": "2026-12-19T16:13:23.864518946Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1341,20 +1509,41 @@
       "type": "global"
     },
     "severity": "WARNING",
-    "timestamp": "2026-12-18T19:13:25.069288561Z"
+    "timestamp": "2026-12-19T16:13:23.864518946Z"
   },
   {
-    "insertId": "dmz5u0e2zp0c",
+    "insertId": "ypzm3of19dykt",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27774,
+      "latencia_s": 1283.7,
+      "minuto": "2026-12-19T15:51:00+00:00",
+      "viajes_activos": 480
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.767494848Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:23.767494848Z"
+  },
+  {
+    "insertId": "tq1pxzeze7y2",
     "jsonPayload": {
       "disparo": "A_TIEMPO",
       "evento": "minuto_publicado",
-      "eventos": 627,
-      "latencia_s": 444.4,
-      "minuto": "2026-12-18T19:05:00+00:00",
-      "viajes_activos": 387
+      "eventos": 24212,
+      "latencia_s": 1163.7,
+      "minuto": "2026-12-19T15:53:00+00:00",
+      "viajes_activos": 440
     },
     "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
-    "receiveTimestamp": "2026-12-18T19:13:24.930676045Z",
+    "receiveTimestamp": "2026-12-19T16:13:23.678909147Z",
     "resource": {
       "labels": {
         "project_id": "cn-tfitaxis-dinihillenpizzutto"
@@ -1362,6 +1551,552 @@
       "type": "global"
     },
     "severity": "WARNING",
-    "timestamp": "2026-12-18T19:13:24.930676045Z"
+    "timestamp": "2026-12-19T16:13:23.678909147Z"
+  },
+  {
+    "insertId": "r7azhoeuzajn",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 26549,
+      "latencia_s": 1223.6,
+      "minuto": "2026-12-19T15:52:00+00:00",
+      "viajes_activos": 893
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.595688271Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:23.595688271Z"
+  },
+  {
+    "insertId": "1solueleuzwjp",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27664,
+      "latencia_s": 1343.5,
+      "minuto": "2026-12-19T15:50:00+00:00",
+      "viajes_activos": 476
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.513622253Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:23.513622253Z"
+  },
+  {
+    "insertId": "pl33wwemf1th",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27612,
+      "latencia_s": 1403.4,
+      "minuto": "2026-12-19T15:49:00+00:00",
+      "viajes_activos": 478
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.409196962Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:23.409196962Z"
+  },
+  {
+    "insertId": "qp86l1eztlpl",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 27774,
+      "latencia_s": 1283.3,
+      "minuto": "2026-12-19T15:51:00+00:00",
+      "viajes_activos": 480
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.317412382Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:23.317412382Z"
+  },
+  {
+    "insertId": "1dofc3mf13lupt",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 27664,
+      "latencia_s": 1343.2,
+      "minuto": "2026-12-19T15:50:00+00:00",
+      "viajes_activos": 476
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.192895855Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:23.192895855Z"
+  },
+  {
+    "insertId": "nb2eepezicjm",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27696,
+      "latencia_s": 1463.1,
+      "minuto": "2026-12-19T15:48:00+00:00",
+      "viajes_activos": 485
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:23.067611530Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:23.067611530Z"
+  },
+  {
+    "insertId": "4r8xv7ewp8a8",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27696,
+      "latencia_s": 1458.7,
+      "minuto": "2026-12-19T15:48:00+00:00",
+      "viajes_activos": 485
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:18.714909496Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:18.714909496Z"
+  },
+  {
+    "insertId": "2a6h0erzjcj",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27612,
+      "latencia_s": 1398.6,
+      "minuto": "2026-12-19T15:49:00+00:00",
+      "viajes_activos": 478
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:18.625483689Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:18.625483689Z"
+  },
+  {
+    "insertId": "149b2ojex9m4u",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27696,
+      "latencia_s": 1455.7,
+      "minuto": "2026-12-19T15:48:00+00:00",
+      "viajes_activos": 485
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:15.745937594Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:15.745937594Z"
+  },
+  {
+    "insertId": "jfpgh2enx4zc",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27612,
+      "latencia_s": 1395.6,
+      "minuto": "2026-12-19T15:49:00+00:00",
+      "viajes_activos": 478
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:15.650126123Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:15.650126123Z"
+  },
+  {
+    "insertId": "goqctyf15rb5q",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 27612,
+      "latencia_s": 1385.7,
+      "minuto": "2026-12-19T15:49:00+00:00",
+      "viajes_activos": 478
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:05.695346844Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-12-19T16:13:05.695346844Z"
+  },
+  {
+    "insertId": "11stlxkf18k6nv",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27849,
+      "latencia_s": 1505.5,
+      "minuto": "2026-12-19T15:47:00+00:00",
+      "viajes_activos": 487
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:05.594174518Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:05.594174518Z"
+  },
+  {
+    "insertId": "828al1f19w4fw",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27849,
+      "latencia_s": 1502.1,
+      "minuto": "2026-12-19T15:47:00+00:00",
+      "viajes_activos": 487
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:13:02.158990716Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:13:02.158990716Z"
+  },
+  {
+    "insertId": "1542vdcey1lnz",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27849,
+      "latencia_s": 1491.8,
+      "minuto": "2026-12-19T15:47:00+00:00",
+      "viajes_activos": 487
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T16:12:51.886103678Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T16:12:51.886103678Z"
+  },
+  {
+    "insertId": "1f46r34evm5mn",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27849,
+      "latencia_s": 152.9,
+      "minuto": "2026-12-19T15:47:00+00:00",
+      "viajes_activos": 487
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:50:32.936508470Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:50:32.936508470Z"
+  },
+  {
+    "insertId": "1tium2ze11etp",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27849,
+      "latencia_s": 151.9,
+      "minuto": "2026-12-19T15:47:00+00:00",
+      "viajes_activos": 487
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:50:32.425902193Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:50:32.425902193Z"
+  },
+  {
+    "insertId": "1muso3wevfit5",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 27696,
+      "latencia_s": 35,
+      "minuto": "2026-12-19T15:48:00+00:00",
+      "viajes_activos": 485
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:49:35.008745067Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:49:35.008745067Z"
+  },
+  {
+    "insertId": "1yij40pewggrj",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27473,
+      "latencia_s": 154.9,
+      "minuto": "2026-12-19T15:46:00+00:00",
+      "viajes_activos": 469
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:49:34.922264139Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:49:34.922264139Z"
+  },
+  {
+    "insertId": "1ojg8uaezlann",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27473,
+      "latencia_s": 152.6,
+      "minuto": "2026-12-19T15:46:00+00:00",
+      "viajes_activos": 469
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:49:32.604745884Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:49:32.604745884Z"
+  },
+  {
+    "insertId": "1hm0lv8ewnelg",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27473,
+      "latencia_s": 152,
+      "minuto": "2026-12-19T15:46:00+00:00",
+      "viajes_activos": 469
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:49:32.054488876Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:49:32.054488876Z"
+  },
+  {
+    "insertId": "ddl92af16sug2",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 27849,
+      "latencia_s": 34.1,
+      "minuto": "2026-12-19T15:47:00+00:00",
+      "viajes_activos": 487
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:48:34.183226275Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:48:34.183226275Z"
+  },
+  {
+    "insertId": "fajln1el853s",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27093,
+      "latencia_s": 154,
+      "minuto": "2026-12-19T15:45:00+00:00",
+      "viajes_activos": 474
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:48:34.050745624Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:48:34.050745624Z"
+  },
+  {
+    "insertId": "nxf394etglhj",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27093,
+      "latencia_s": 151.7,
+      "minuto": "2026-12-19T15:45:00+00:00",
+      "viajes_activos": 474
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:48:31.792498821Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:48:31.792498821Z"
+  },
+  {
+    "insertId": "1fwrvyyf10d71b",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 27093,
+      "latencia_s": 151.1,
+      "minuto": "2026-12-19T15:45:00+00:00",
+      "viajes_activos": 474
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:48:31.138782723Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:48:31.138782723Z"
+  },
+  {
+    "insertId": "17l5tw1f14itvz",
+    "jsonPayload": {
+      "disparo": "TARDIO",
+      "evento": "minuto_publicado",
+      "eventos": 26400,
+      "latencia_s": 156.9,
+      "minuto": "2026-12-19T15:44:00+00:00",
+      "viajes_activos": 469
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:47:36.962851669Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:47:36.962851669Z"
+  },
+  {
+    "insertId": "1dfir67f12oxet",
+    "jsonPayload": {
+      "disparo": "A_TIEMPO",
+      "evento": "minuto_publicado",
+      "eventos": 27473,
+      "latencia_s": 36.8,
+      "minuto": "2026-12-19T15:46:00+00:00",
+      "viajes_activos": 469
+    },
+    "logName": "projects/cn-tfitaxis-dinihillenpizzutto/logs/taxis-pipeline",
+    "receiveTimestamp": "2026-12-19T15:47:36.843100116Z",
+    "resource": {
+      "labels": {
+        "project_id": "cn-tfitaxis-dinihillenpizzutto"
+      },
+      "type": "global"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-19T15:47:36.843100116Z"
   }
 ]

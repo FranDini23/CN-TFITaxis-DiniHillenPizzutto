@@ -1,3 +1,13 @@
+NAME: projects/833054716873/locations/us-central1/workflows/taxis-encender/executions/abee1bdb-7425-4300-9b89-7033f1172cc6
+STATE: SUCCEEDED
+START_TIME: 2026-12-19T15:16:58.446768914Z
+END_TIME: 2026-12-19T15:17:01.018949422Z
+
+NAME: projects/833054716873/locations/us-central1/workflows/taxis-encender/executions/088a9e41-f5d5-4569-9ae8-1dbac828e308
+STATE: SUCCEEDED
+START_TIME: 2026-12-19T13:52:31.046053544Z
+END_TIME: 2026-12-19T13:52:34.910837248Z
+
 NAME: projects/833054716873/locations/us-central1/workflows/taxis-encender/executions/594eff18-8d61-4462-8ccd-487a314c4322
 STATE: SUCCEEDED
 START_TIME: 2026-12-18T19:05:49.329289049Z
