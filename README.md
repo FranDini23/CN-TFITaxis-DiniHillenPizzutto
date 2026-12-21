@@ -44,6 +44,8 @@ Las decisiones de diseño (ADR-001 a ADR-007) y el análisis completo están en 
 | `tfi/orquestacion/` | Flujos de Workflows: `encender.yaml`, `apagar.yaml`, `lotes.yaml` |
 | `tfi/monitoreo/` | 7 alertas, tablero de Monitoring y 2 SLO (JSON) |
 | `tfi/despliegue/` | `crear_tablas.sh`, `lanzar_dataflow.sh`, `muestreo_topico.py`, `borrar_todo.sh` |
+| `tfi/adr/` | Registro de decisiones de arquitectura (ADR-001 a ADR-007) |
+| `tfi/diagramas/` | Diagrama de arquitectura (PNG y Mermaid) y grafo de Dataflow |
 | `tfi/pruebas/` | `simulador.py`: generador propio y mensajes inválidos para las pruebas de falla |
 | `tfi/evidencias/` | Muestreo, corrida de 24 h, sesión final y pruebas de falla (CSV/JSON) |
 | `tfi/1_preparar.sh` … `4_cerrar.sh` | Sesión reproducible de punta a punta |
