@@ -1,11 +1,11 @@
-NAME: mensajes_validos
-SCALAR: 1045785
-
 NAME: mensajes_leidos
-SCALAR: 1059130
+SCALAR: 513812
 
 NAME: mensajes_tardios
-SCALAR: 73035
+SCALAR: 50267
+
+NAME: mensajes_validos
+SCALAR: 506927
 
 NAME: batch_size
 SCALAR: 
@@ -20,73 +20,73 @@ NAME: batch_size_MEAN
 SCALAR: 1
 
 NAME: batch_size_COUNT
-SCALAR: 3146
+SCALAR: 1540
 
 NAME: batch_latency_ms
 SCALAR: 
 
 NAME: batch_latency_ms_MIN
-SCALAR: 12
+SCALAR: 13
 
 NAME: batch_latency_ms_MAX
-SCALAR: 11391
+SCALAR: 2115
 
 NAME: batch_latency_ms_MEAN
-SCALAR: 89
+SCALAR: 91
 
 NAME: batch_latency_ms_COUNT
-SCALAR: 3146
+SCALAR: 1540
 
-NAME: archivos_escritos
-SCALAR: 72
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 22
+
+NAME: batch_latency_ms_MAX
+SCALAR: 1358
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 143
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 98
+
+NAME: batch_size
+SCALAR: 
+
+NAME: batch_size_MIN
+SCALAR: 1
+
+NAME: batch_size_MAX
+SCALAR: 1
+
+NAME: batch_size_MEAN
+SCALAR: 1
+
+NAME: batch_size_COUNT
+SCALAR: 98
 
 NAME: correcciones_por_tardios
-SCALAR: 142
+SCALAR: 74
+
+NAME: archivos_escritos
+SCALAR: 36
 
 NAME: batch_latency_ms
 SCALAR: 
 
 NAME: batch_latency_ms_MIN
-SCALAR: 24
+SCALAR: 14
 
 NAME: batch_latency_ms_MAX
-SCALAR: 1462
+SCALAR: 1520
 
 NAME: batch_latency_ms_MEAN
-SCALAR: 246
+SCALAR: 90
 
 NAME: batch_latency_ms_COUNT
-SCALAR: 189
-
-NAME: batch_size
-SCALAR: 
-
-NAME: batch_size_MIN
-SCALAR: 1
-
-NAME: batch_size_MAX
-SCALAR: 1
-
-NAME: batch_size_MEAN
-SCALAR: 1
-
-NAME: batch_size_COUNT
-SCALAR: 189
-
-NAME: batch_latency_ms
-SCALAR: 
-
-NAME: batch_latency_ms_MIN
-SCALAR: 12
-
-NAME: batch_latency_ms_MAX
-SCALAR: 1307
-
-NAME: batch_latency_ms_MEAN
-SCALAR: 73
-
-NAME: batch_latency_ms_COUNT
-SCALAR: 2748
+SCALAR: 1208
 
 NAME: batch_size
 SCALAR: 
@@ -101,25 +101,40 @@ NAME: batch_size_MEAN
 SCALAR: 1
 
 NAME: batch_size_COUNT
-SCALAR: 2748
+SCALAR: 1208
 
 NAME: mensajes_invalidos
-SCALAR: 13345
-
-NAME: error_tarifa_negativa
-SCALAR: 2669
-
-NAME: error_fuera_de_nueva_york
-SCALAR: 2670
+SCALAR: 6885
 
 NAME: error_campo_faltante
-SCALAR: 2669
+SCALAR: 1379
 
 NAME: error_estado_desconocido
-SCALAR: 2668
+SCALAR: 1380
 
 NAME: error_json_invalido
-SCALAR: 2669
+SCALAR: 1374
+
+NAME: error_tarifa_negativa
+SCALAR: 1376
+
+NAME: error_fuera_de_nueva_york
+SCALAR: 1376
+
+NAME: batch_latency_ms
+SCALAR: 
+
+NAME: batch_latency_ms_MIN
+SCALAR: 11
+
+NAME: batch_latency_ms_MAX
+SCALAR: 1602
+
+NAME: batch_latency_ms_MEAN
+SCALAR: 63
+
+NAME: batch_latency_ms_COUNT
+SCALAR: 6628
 
 NAME: batch_size
 SCALAR: 
@@ -128,25 +143,10 @@ NAME: batch_size_MIN
 SCALAR: 1
 
 NAME: batch_size_MAX
-SCALAR: 2
+SCALAR: 3
 
 NAME: batch_size_MEAN
 SCALAR: 1
 
 NAME: batch_size_COUNT
-SCALAR: 13339
-
-NAME: batch_latency_ms
-SCALAR: 
-
-NAME: batch_latency_ms_MIN
-SCALAR: 10
-
-NAME: batch_latency_ms_MAX
-SCALAR: 1870
-
-NAME: batch_latency_ms_MEAN
-SCALAR: 55
-
-NAME: batch_latency_ms_COUNT
-SCALAR: 13339
+SCALAR: 6628

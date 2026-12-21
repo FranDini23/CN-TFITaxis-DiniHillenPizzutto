@@ -4,6 +4,9 @@ ENABLED: True
 DISPLAY_NAME: TFI - Retraso del sistema mayor a 5 min
 ENABLED: True
 
+DISPLAY_NAME: TFI DEMO - Rechazados mayor a 0,5 % (rapida)
+ENABLED: True
+
 DISPLAY_NAME: TFI - Marca de agua atrasada mas de 10 min
 ENABLED: True
 
