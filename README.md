@@ -12,10 +12,10 @@ Pipeline en Google Cloud que procesa en tiempo real los viajes de taxi de Nueva 
 |---|---|---|
 | Operación continua | 30 h 40 min (16/12 13:20 a 17/12 20:00, hora argentina) | ≥ 24 h |
 | Eventos válidos procesados | 178,4 millones | — |
-| Minutos en oro antes de 2 min | 97,7 % (mediana 36 s, p95 60 s) | ≥ 95 % |
+| Minutos en oro antes de 2 min | 98,2 % (mediana 36 s, p95 59 s) | ≥ 95 % |
 | Completitud de oro | 100 % | ≥ 99 % |
 | Mensajes rechazados | 0,233 % (con motivo en dead-letter) | ≤ 0,5 % |
-| Costo | USD 0,94 por hora (USD 28,93 en total) | ≤ USD 2 por hora |
+| Costo | USD 0,97 por hora (USD 29,61 en total) | ≤ USD 2 por hora |
 | Pruebas de falla | 3 de 3 detectadas y recuperadas, 0 minutos sin dato | 3 |
 
 ## Arquitectura
